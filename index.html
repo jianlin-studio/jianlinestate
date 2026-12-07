@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見林說地產 柯建麟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style>
+/* VOICE calm and trustworthy: a neighbourhood advisor you'd hand the family house to
+   IDEA a forest seen from the edge of the city: trees up close (details), the skyline beyond (the market)
+   PICTURE full-bleed golden-hour photo of forest meeting city, title set in its sky
+   COLOUR white ground, deep forest #1f3a2e, pale sage #edf2ec panels, brand yellow #f9be00 only for marks
+   TYPE Noto Serif TC 700 headings + Noto Sans TC text
+   LAYOUT laptop: photo hero with centred title, then alternating bands; phone: same order, one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121814);--ink:light-dark(#1d2420,#ecefe9);--soft:light-dark(#5b665f,#a9b3ab);--deep:light-dark(#1f3a2e,#0c1611);--sage:light-dark(#edf2ec,#1a231d);--card:light-dark(#ffffff,#18201b);--line:light-dark(#dfe6de,#2a352d);--yel:#f9be00;--acc:light-dark(#2f6b4f,#8fcaa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:"Noto Serif TC","Noto Sans TC",serif;font-weight:700;line-height:1.25;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,38px)}
+h3{font-size:20px}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.sage{background:var(--sage)}
+.lead{color:var(--soft);max-width:38em;margin-top:14px;font-size:17px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.mark{display:block;width:36px;height:3px;background:var(--yel);margin:0 0 18px;border-radius:2px}
+.center .mark{margin-inline:auto}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:34px;height:34px}
+.brand b{font-family:"Noto Serif TC",serif;font-size:20px}
+.brand span{font-size:13px;color:var(--soft);border-left:1px solid var(--line);padding-left:10px}
+.links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;color:var(--soft);padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover{color:var(--ink);border-color:var(--yel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap;border:1.5px solid transparent;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.b-main{background:var(--yel);color:#1d2420}
+.b-line{background:#06c755;color:#fff}
+.b-out{border-color:currentColor;color:inherit;background:transparent}
+.b-deep{background:var(--deep);color:#fff}
+/* hero */
+.hero{position:relative;min-height:min(86svh,760px);display:grid;place-items:center;text-align:center;color:#fff;padding:96px max(5vw,16px) 120px;background:#1f3a2e url(img/hero.jpg) center 70%/cover no-repeat;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,28,21,.55),rgba(15,28,21,.25) 45%,rgba(15,28,21,.7))}
+.hero h1{font-size:clamp(38px,6.4vw,72px);line-height:1.15;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.hero p{font-size:clamp(16px,1.8vw,19px);max-width:30em;margin:22px auto 0;opacity:.95}
+.hero .cta{justify-content:center}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero small{display:block;margin-top:26px;font-size:14px;opacity:.85;letter-spacing:.04em}
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.intro .ph{position:relative}
+.intro .ph img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;object-position:top;width:100%}
+.intro .body p{margin-top:16px;font-size:17px}
+.intro .body p.q{font-family:"Noto Serif TC",serif;font-size:22px;line-height:1.6;color:var(--acc);margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.stats div{border-top:2px solid var(--yel);padding-top:10px;font-size:14px;color:var(--soft)}
+.stats b{display:block;color:var(--ink);font-size:18px}
+/* services */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(31,58,46,.1)}
+.svc .ic{width:52px;height:52px;border-radius:50%;background:var(--sage);display:grid;place-items:center;margin-bottom:18px}
+.svc .ic svg{width:26px;height:26px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc p{color:var(--soft);margin-top:10px;font-size:15px}
+.svc.hl{background:var(--deep);border-color:var(--deep);color:#fff}
+.svc.hl p{color:#cfd9d2}
+.svc.hl .ic{background:rgba(255,255,255,.12)}
+.svc.hl .ic svg{stroke:var(--yel)}
+.svc small{display:block;margin-top:14px;font-size:13px;color:#aebdb3}
+/* before after */
+.ba .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,60px);align-items:center}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair figure{margin:0;position:relative}
+.pair img{border-radius:18px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.pair figcaption{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+.checks{list-style:none;padding:0;margin:22px 0 0}
+.checks li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line)}
+.checks li::before{content:"";position:absolute;left:4px;top:18px;width:12px;height:7px;border-left:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(-45deg)}
+/* listings */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrow{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.arrow:hover{border-color:var(--acc);color:var(--acc)}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;padding-bottom:14px;scrollbar-width:thin}
+.home{text-decoration:none;color:inherit;flex:0 0 min(84%,360px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.home .im{overflow:hidden}
+.home img{aspect-ratio:3/2;object-fit:cover;width:100%;transition:transform .5s}
+.home:hover img{transform:scale(1.04)}
+.home .in{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.home .area{font-size:13px;color:var(--acc);font-weight:700}
+.home h3{font-size:18px;line-height:1.45}
+.home .pts{display:flex;flex-wrap:wrap;gap:6px}
+.home .pts span{font-size:13px;background:var(--sage);padding:2px 10px;border-radius:999px}
+.home .price{margin-top:auto;padding-top:8px;font-family:"Noto Serif TC",serif;font-size:26px;font-weight:700;white-space:nowrap}
+.home .price small{font-family:"Noto Sans TC",sans-serif;font-size:14px;font-weight:400;color:var(--soft);margin-left:8px}
+/* steps */
+.steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{background:var(--card);border-radius:20px;padding:24px 20px;counter-increment:s;border:1px solid var(--line)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--deep);color:var(--yel);font-family:"Noto Serif TC",serif;font-weight:700;margin-bottom:14px}
+.steps p{color:var(--soft);font-size:15px;margin-top:6px}
+/* articles */
+.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px;align-items:start}
+.art{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.art summary{list-style:none;cursor:pointer;padding:26px 26px 22px;display:flex;flex-direction:column;gap:10px}
+.art summary::-webkit-details-marker{display:none}
+.art .tg{font-size:13px;color:var(--acc);font-weight:700}
+.art h3{font-size:21px;line-height:1.4}
+.art .sm{color:var(--soft);font-size:15px}
+.art .more{font-size:14px;font-weight:700;color:var(--acc);margin-top:4px}
+.art[open] .more{display:none}
+.art .bd{padding:0 26px 26px;border-top:1px solid var(--line);font-size:15px}
+.art .bd p,.art .bd ul,.art .tbl{margin-top:14px}
+.art .bd ul{padding-left:1.2em}
+.art .bd li{margin:4px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td{padding:6px 0;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl tr.tot td{font-weight:700;border-bottom:0}
+.src{font-size:13px;color:var(--soft)}
+/* contact */
+.contact{background:var(--deep);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:36px;align-items:center}
+.contact .lead{color:#cfd9d2}
+.contact .ph{margin-top:20px;font-size:15px}
+.contact .ph b{font-family:"Noto Serif TC",serif;font-size:clamp(24px,3vw,32px);white-space:nowrap;margin-left:8px}
+.qr{background:#fff;padding:16px;border-radius:22px;text-align:center;color:#1d2420;font-size:14px;font-weight:700}
+.qr img{width:180px;height:180px}
+footer{padding:30px max(5vw,16px) 40px;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:20px 40px;flex-wrap:wrap;align-items:center}
+footer dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px}
+footer dt{font-weight:700;color:var(--ink)}
+footer dd{margin:0}
+.float{position:fixed;right:18px;bottom:18px;z-index:20;width:58px;height:58px;border-radius:50%;background:#06c755;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@media (max-width:980px){.grid,.arts{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}}
+@media (max-width:760px){.intro .wrap,.ba .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.intro .ph{max-width:340px}.qr{justify-self:start}}
+@media (max-width:600px){.grid,.arts,.steps{grid-template-columns:minmax(0,1fr)}.brand span{display:none}.stats{grid-template-columns:minmax(0,1fr)}.hero{min-height:620px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.svc,.home img{transition:none}.btn:hover,.svc:hover{transform:none}.home:hover img{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top" aria-label="見林說地產 首頁">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#1f3a2e"/><path d="M11 25v-5M11 20c-3 0-4.5-2.2-4.5-4.6S8.6 9.5 11 9.5s4.5 3.4 4.5 5.9S14 20 11 20Z" fill="#8fcaa8"/><path d="M22 26v-7M22 19c-3.4 0-5.2-2.6-5.2-5.3S19.3 7 22 7s5.2 4 5.2 6.7S25.4 19 22 19Z" fill="#f9be00"/></svg>
+    <b>見林說地產</b><span>柯建麟 不動產顧問</span>
+  </a>
+  <div class="links"><a href="#intro">關於見林</a><a href="#services">服務項目</a><a href="#homes">精選物件</a><a href="#flow">委託流程</a><a href="#notes">見林知識</a></div>
+  <a class="btn b-deep" href="#contact" style="min-height:42px;padding:0 20px">聯絡建麟</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div>
+    <h1>買賣不動產，<br>見樹又見林</h1>
+    <p>一筆不動產的細節是樹，整個區域的行情是林。房屋、土地的買賣，到家裡的資產怎麼傳下去，兩邊都替你看清楚。</p>
+    <div class="cta"><a class="btn b-main" href="https://line.me/ti/p/vLbV_WVV3H" target="_blank" rel="noopener">LINE 預約行情諮詢</a><a class="btn b-out" href="#homes">看精選物件</a></div>
+    <small>永義房屋 楠梓藍田大學加盟店｜經紀營業員 柯建麟</small>
+  </div>
+</header>
+
+<section class="band intro" id="intro"><div class="wrap">
+  <div class="ph">
+    <img src="img/portrait.jpg" alt="柯建麟形象照" width="900" height="1125">
+  </div>
+  <div class="body">
+    <span class="mark"></span>
+    <h2>建麟，就是「見林」</h2>
+    <p>大家常說「見樹不見林」，盯著細節就忘了大局。我想做的剛好相反：屋況、格局、地籍、使用分區這些樹，一棵一棵看清楚；區域行情、稅負、家裡長遠的安排這片林，也一起看到。</p>
+    <p>以前我是個不太會交際的阿宅，誤打誤撞走進房仲這行，才發現「業務」其實就是學一個行業的所有事務~ 現在修圖、剪短片、做行情簡報都自己來，把 AI 當成數位員工，省下的時間拿去陪屋主跟買方把事情談清楚。</p>
+    <p class="q">成交才是服務的開始。</p>
+    <div class="stats">
+      <div><b>楠梓・高大特區</b>高雄北區為主</div>
+      <div><b>台南・屏東・竹東</b>也有委託物件</div>
+      <div><b>行情回顧</b>用數據跟屋主談價</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sage" id="services"><div class="wrap">
+  <div class="center"><span class="mark"></span><h2>服務項目</h2><p class="lead">住宅、土地都接，一個人顧到底，從估價、拍照、上架到交屋，不用在好幾個人之間傳話。</p></div>
+  <div class="grid">
+    <article class="svc"><div class="ic"><svg viewBox="0 0 26 26"><path d="M4 12 13 4l9 8"/><path d="M6.5 10.5V22h13V10.5"/><path d="M10.5 22v-6h5v6"/></svg></div><h3>委託銷售</h3><p>先看實價登錄和同社區行情，一起訂一個賣得掉的價格，再上架曝光。</p></article>
+    <article class="svc"><div class="ic"><svg viewBox="0 0 26 26"><circle cx="11.5" cy="11.5" r="6.5"/><path d="m16.5 16.5 5.5 5.5"/></svg></div><h3>買屋顧問</h3><p>先聊預算、通勤、家裡人口，再縮小範圍。帶看前先附物件重點與行情。</p></article>
+    <article class="svc"><div class="ic"><svg viewBox="0 0 26 26"><path d="M4 21h18"/><path d="M7 21v-6M12 21V9M17 21v-9"/><path d="m5 10 5-4 4 3 7-5"/></svg></div><h3>屋主行情回顧</h3><p>委託期間把廣告曝光、帶看反應、同區成交整理成簡報，調價方案由你決定。</p></article>
+    <article class="svc"><div class="ic"><svg viewBox="0 0 26 26"><rect x="3.5" y="6" width="19" height="13" rx="2.5"/><path d="m11 10 5 2.5-5 2.5Z"/></svg></div><h3>AI 修圖與多元曝光</h3><p>AI 清空修圖、輪播短片、A4 DM，再加上 591、5168、官網與社群，線上線下一起推。</p></article>
+    <article class="svc"><div class="ic"><svg viewBox="0 0 26 26"><path d="M3 21h20"/><path d="M4 21v-6l5-3v9"/><path d="M9 21v-9l6 3v6"/><path d="M15 21V9h6v12"/><path d="M17.5 12h1M17.5 15h1"/></svg></div><h3>土地・廠房</h3><p>農地、林地、農牧用地都有實際委託在賣；先查地籍、使用分區、臨路條件，再談價格。廠房、廠辦也歡迎洽詢。</p></article>
+    <article class="svc hl"><div class="ic"><svg viewBox="0 0 26 26"><path d="M8 22v-5M8 17c-3 0-4.5-2.2-4.5-4.5S5.6 6.5 8 6.5s4.5 3.3 4.5 6S11 17 8 17Z"/><path d="M18 22v-7M18 15c-3 0-4.5-2.2-4.5-4.6S15.6 4 18 4s4.5 3.8 4.5 6.4S21 15 18 15Z"/><path d="M3 22h20"/></svg></div><h3>繼承後的不動產</h3><p>爸媽留下的房子或土地，要賣、要留、還是先分？先把值多少、每條路要繳哪些稅，攤開來一起看。</p><small>傳承規劃諮詢；登記、申報與法律文件由合作的地政士、會計師、律師辦理。</small></article>
+  </div>
+</div></section>
+
+<section class="band ba" id="ai"><div class="wrap">
+  <div>
+    <span class="mark"></span>
+    <h2>同一間房，第一眼差很多</h2>
+    <p class="lead">買方滑手機三秒決定要不要點進來。空間先被看見，才有後面的帶看。</p>
+    <ul class="checks">
+      <li>只清活動家具，廚具、衛浴、冷氣照實保留</li>
+      <li>屋況瑕疵不修掉，只調亮度</li>
+      <li>照片標註「AI 清空修圖參考」，不誤導買方</li>
+    </ul>
+  </div>
+  <div>
+    <div class="pair">
+      <figure><img src="img/before.jpg" alt="楠梓物件一樓臥室修圖前" width="1100" height="733"><figcaption>修圖前</figcaption></figure>
+      <figure><img src="img/after.jpg" alt="楠梓物件一樓臥室修圖後" width="1100" height="733"><figcaption>AI 清空後</figcaption></figure>
+    </div>
+    <p class="note">實際案例：楠梓 R20 捷運站物件，一樓臥室。</p>
+  </div>
+</div></section>
+
+<section class="band sage" id="homes"><div class="wrap">
+  <div class="head">
+    <div><span class="mark"></span><h2>精選物件</h2><p class="lead">價格與現況以 5168 最新刊登為準，點卡片看完整資料。</p></div>
+    <div class="arrows"><button class="arrow" id="prev" aria-label="上一個物件">←</button><button class="arrow" id="next" aria-label="下一個物件">→</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="精選物件"></div>
+  <div class="cta"><a class="btn b-deep" href="https://realtor.houseprice.tw/agent/buy/0955263019/" target="_blank" rel="noopener">看我所有上架物件 →</a></div>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+  <div class="center"><span class="mark"></span><h2>委託賣房，五步走完</h2></div>
+  <ol class="steps">
+    <li><h3>聊需求</h3><p>想賣多少、多久要賣、有沒有貸款，先講清楚。</p></li>
+    <li><h3>看行情</h3><p>拿實價登錄和同區競品給你看，一起訂價。</p></li>
+    <li><h3>做素材</h3><p>拍照、AI 修圖、輪播短片、DM，一次備齊上架。</p></li>
+    <li><h3>帶看回報</h3><p>每次帶看的反應和曝光數據，定期回報給你。</p></li>
+    <li><h3>簽約交屋</h3><p>議價、簽約、代書、交屋，全程陪同到點交。</p></li>
+  </ol>
+</div></section>
+
+<section class="band sage" id="notes"><div class="wrap">
+  <div class="center"><span class="mark"></span><h2>見林知識</h2><p class="lead">買賣、繼承、信託常被問的事，整理成幾分鐘看得完的筆記。點開看全文。</p></div>
+  <div class="arts">
+    <details class="art">
+      <summary><span class="tg">繼承・遺產稅</span><h3>多少遺產才要繳遺產稅？</h3><p class="sm">免稅額加上扣除額，很多一般家庭算下來其實不用繳。</p><span class="more">看全文 →</span></summary>
+      <div class="bd">
+        <p>遺產稅的算法是：遺產總額扣掉不計入項目、免稅額、扣除額，剩下的「遺產淨額」才套稅率。115 年的主要金額：</p>
+        <table class="tbl"><tbody>
+          <tr><td>免稅額</td><td>1,333 萬</td></tr>
+          <tr><td>配偶扣除額</td><td>553 萬</td></tr>
+          <tr><td>子女，每人</td><td>56 萬</td></tr>
+          <tr><td>父母，每人</td><td>138 萬</td></tr>
+          <tr><td>喪葬費</td><td>138 萬</td></tr>
+        </tbody></table>
+        <p>試算：有配偶、兩個成年子女的家庭，光這幾項就是 1,333＋553＋56×2＋138＝<b>2,136 萬</b>。遺產沒超過這個數字，大致不用繳遺產稅。</p>
+        <p>要注意：被繼承人過世後 <b>6 個月內</b>要向國稅局申報；繼承登記沒辦完，房子也不能賣。</p>
+        <p class="src">金額為 115 年度（財政部公告），116 年度以最新公告為準；個案請地政士或會計師試算。</p>
+      </div>
+    </details>
+    <details class="art">
+      <summary><span class="tg">贈與・繼承</span><h3>房子要用送的，還是留給小孩繼承？</h3><p class="sm">現在省的稅，可能變成小孩以後賣房要繳的稅。</p><span class="more">看全文 →</span></summary>
+      <div class="bd">
+        <ul>
+          <li><b>生前贈與</b>：受贈人要繳土地增值稅、契稅；超過每年 244 萬贈與免稅額（115 年）還有贈與稅。</li>
+          <li><b>過世後繼承</b>：土地增值稅免繳，改看遺產稅。</li>
+          <li><b>關鍵差別</b>：送的和繼承的，小孩的取得成本都按公告現值、評定現值算，通常很低。用送的，小孩以後賣房，房地合一稅可能很高；繼承則可能有舊制或自住優惠可以選。</li>
+        </ul>
+        <p>很多長輩為了「怕繳遺產稅」提早過戶，結果算下來根本不用繳遺產稅，反而讓小孩以後多繳房地合一稅。先試算再決定。</p>
+        <p class="src">稅負依個案不同，請地政士或會計師試算。</p>
+      </div>
+    </details>
+    <details class="art">
+      <summary><span class="tg">信託</span><h3>把房子信託，就能躲債嗎？</h3><p class="sm">不行。信託是傳承和管理的工具，不是藏財產的地方。</p><span class="more">看全文 →</span></summary>
+      <div class="bd">
+        <p>信託是把財產移轉到受託人（通常是銀行）名下，照契約管理，利益給受益人。信託財產原則上不能被強制執行，所以常有人想拿來「保護」財產。</p>
+        <ul>
+          <li>信託如果損害債權人，債權人可以聲請法院<b>撤銷</b>。</li>
+          <li>已經快被強制執行才去信託，還可能有<b>刑事責任</b>。</li>
+          <li>信託前就設定的房貸、抵押權，照樣可以拍賣。</li>
+        </ul>
+        <p>買賣時也會遇到：謄本上的所有權人是銀行，房子可能在信託中。要先看信託契約，確認誰有權處分、受益人同不同意。</p>
+        <p class="src">個案請律師或信託業者確認。</p>
+      </div>
+    </details>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <span class="mark"></span>
+    <h2>想賣、想買、想傳承，先聊聊</h2>
+    <p class="lead">點按鈕或掃 QR 加 LINE，也可以直接打電話。行情分析免費，不用有壓力。</p>
+    <p class="ph">電話<b>0955-263-019</b></p>
+    <div class="cta"><a class="btn b-line" href="https://line.me/ti/p/vLbV_WVV3H" target="_blank" rel="noopener">加 LINE 好友</a><a class="btn b-out" href="tel:0955263019">撥打電話</a></div>
+  </div>
+  <div class="qr"><img src="img/line.jpg" alt="柯建麟 LINE QR Code" width="180" height="180">掃碼加 LINE 好友</div>
+</div></section>
+
+<footer><div class="wrap">
+  <dl>
+    <dt>加盟店</dt><dd>永義房屋楠梓藍田大學加盟店</dd>
+    <dt>經紀業</dt><dd>東泰資產管理有限公司</dd>
+    <dt>經紀人</dt><dd>許泓翔(111)高市字第01475號</dd>
+    <dt>經紀營業員</dt><dd>柯建麟(103)登字第269720號｜0955-263-019</dd>
+  </dl>
+</div></footer>
+
+<a class="float" href="https://line.me/ti/p/vLbV_WVV3H" target="_blank" rel="noopener" aria-label="加 LINE 好友">LINE</a>
+
+<script>
+{
+  const H='https://buy.houseprice.tw/house/';
+  const homes=[
+    {img:'l980.jpg',url:H+'39267737_895301/',area:'高雄・楠梓',name:'近 R20 後勁捷運站 面寬公寓一加夾',price:'980',spec:'建物 25.43 坪・5 房',pts:['捷運站約 350 公尺','下水道已接管','室內方正']},
+    {img:'l3375.jpg',url:H+'38453341_895301/',area:'高雄・橋頭 土地',name:'近高雄大學 臨路面寬 48 米 方正農地',price:'3,375',spec:'土地 1,055.42 坪',pts:['臨 6 米路','有灌溉溝渠','特定農業區農牧用地']},
+    {img:'l898.jpg',url:H+'39138003_895301/',area:'新竹・竹東',name:'市中心長春帝國 高樓層 3+1 房 機上車位',price:'898',spec:'建物 40.5 坪・3 房',pts:['9 樓高樓層','客廳寬敞明亮','車位近梯間']},
+    {img:'l988.jpg',url:H+'37955228_895301/',area:'高雄・楠梓',name:'近高科大第一校區 稀有兩房平車',price:'988',spec:'建物 29.61 坪・2 房',pts:['屋齡約 5 年','稀有兩房','平面車位']},
+    {img:'l1298.jpg',url:H+'38416524_895301/',area:'高雄・楠梓 高大特區',name:'楠梓高大特區 戀戀風尚 三房平車',price:'1,298',spec:'建物 41.85 坪・3 房',pts:['屋齡約 5 年','學區完整','坡道平面車位']}
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const rail=document.getElementById('rail');
+  rail.innerHTML=homes.map(h=>`<a class="home" href="${esc(h.url)}" target="_blank" rel="noopener"><div class="im"><img src="img/${esc(h.img)}" alt="${esc(h.name)}" loading="lazy" width="1100" height="733"></div><div class="in"><span class="area">${esc(h.area)}</span><h3>${esc(h.name)}</h3><div class="pts">${h.pts.map(p=>`<span>${esc(p)}</span>`).join('')}</div><p class="price">${esc(h.price)} 萬<small>${esc(h.spec)}</small></p></div></a>`).join('');
+  const step=dir=>{const c=rail.querySelector('.home');const w=c?c.getBoundingClientRect().width+20:300;rail.scrollBy({left:dir*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+  document.getElementById('prev').addEventListener('click',()=>step(-1));
+  document.getElementById('next').addEventListener('click',()=>step(1));
+  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+}
+</script>
+</body>
+</html>
