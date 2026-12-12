@@ -333,7 +333,17 @@ footer dd{margin:0}
     {img:'l3375.jpg',url:H+'38453341_895301/',area:'高雄・橋頭 土地',name:'近高雄大學 臨路面寬 48 米 方正農地',price:'3,375',spec:'土地 1,055.42 坪',pts:['臨 6 米路','有灌溉溝渠','特定農業區農牧用地']},
     {img:'l898.jpg',url:H+'39138003_895301/',area:'新竹・竹東',name:'市中心長春帝國 高樓層 3+1 房 機上車位',price:'898',spec:'建物 40.5 坪・3 房',pts:['9 樓高樓層','客廳寬敞明亮','車位近梯間']},
     {img:'l988.jpg',url:H+'37955228_895301/',area:'高雄・楠梓',name:'近高科大第一校區 稀有兩房平車',price:'988',spec:'建物 29.61 坪・2 房',pts:['屋齡約 5 年','稀有兩房','平面車位']},
-    {img:'l1298.jpg',url:H+'38416524_895301/',area:'高雄・楠梓 高大特區',name:'楠梓高大特區 戀戀風尚 三房平車',price:'1,298',spec:'建物 41.85 坪・3 房',pts:['屋齡約 5 年','學區完整','坡道平面車位']}
+    {img:'l1298.jpg',url:H+'38416524_895301/',area:'高雄・楠梓 高大特區',name:'楠梓高大特區 戀戀風尚 三房平車',price:'1,298',spec:'建物 41.85 坪・3 房',pts:['屋齡約 5 年','學區完整','坡道平面車位']},
+    {img:'l38085226.jpg',url:H+'38085226_895301/',area:'高雄・彌陀',name:'家和萬世6 五米面寬 雙車墅',price:'1,450',spec:'建物 50.1 坪・3 房',pts:['屋齡約 1.3 年','面寬 5 米','雙車位']},
+    {img:'l39175502.jpg',url:H+'39175502_895301/',area:'高雄・楠梓',name:'近楠梓科技園區 露臺進出 亮四房 機上車位',price:'950',spec:'建物 51.38 坪・4 房',pts:['王牌大樓','3 樓／17 樓','機上車位']},
+    {img:'l38212023.jpg',url:H+'38212023_895301/',area:'高雄・楠梓 高大特區',name:'輕屋齡 邊間大三房平車',price:'1,298',spec:'建物 46.55 坪・3 房',pts:['戀戀APP','屋齡約 10 年','平面車位']},
+    {img:'l39185633.jpg',url:H+'39185633_895301/',area:'高雄・鼓山',name:'巨蛋瑞豐商圈 敦園 三房平車',price:'2,100',spec:'建物 50.97 坪・3 房',pts:['鬧中取靜','雙衛開窗','平面車位']},
+    {img:'l38303620.jpg',url:H+'38303620_895301/',area:'高雄・梓官',name:'璟冠建設 間間套房 大地坪面寬車墅',price:'1,380',spec:'建物 49.74 坪・3 房',pts:['屋齡約 1.2 年','間間套房','活巷']},
+    {img:'l38085237.jpg',url:H+'38085237_895301/',area:'高雄・彌陀',name:'近南安國小 面寬 5.1 米 雙車孝親透天',price:'1,398',spec:'建物 51.2 坪・3 房',pts:['屋齡約 1 年','面寬 5.1 米','雙車位']},
+    {img:'l420.jpg',url:H+'36088429_895301/',area:'屏東・萬丹',name:'近屏東科學園區 需整理透天',price:'420',spec:'建物 30.56 坪・3 房',pts:['2 層樓透天','屋齡約 35 年','需整理']},
+    {img:'l39052423.jpg',url:H+'39052423_895301/',area:'高雄・岡山 土地',name:'大莊低總價 農牧用地',price:'398',spec:'土地 271.9 坪',pts:['特定農業區','農牧用地','低總價']},
+    {img:'l36088253.jpg',url:H+'36088253_895301/',area:'高雄・大樹 土地',name:'近佛光山 可車輛進出 山坡林地',price:'998',spec:'土地 1,417.33 坪',pts:['近佛光山','車輛可進出','山坡林地']},
+    {img:'l36087505.jpg',url:H+'36087505_895301/',area:'台南・玉井 土地',name:'有水有電 7.3 分 方正農地',price:'1,180',spec:'土地 2,159.24 坪',pts:['有水有電','約 7.3 分','地形方正']}
   ];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const rail=document.getElementById('rail');
@@ -356,7 +366,7 @@ footer dd{margin:0}
   rail.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
   rail.addEventListener('pointerleave',()=>{hover=false});
   for(const ev of ['pointerdown','touchmove','wheel'])rail.addEventListener(ev,touch,{passive:true});
-  const io=new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting},{threshold:.4});io.observe(rail);
+  const io=new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting},{threshold:.25});io.observe(rail);
   setInterval(()=>{if(on&&seen&&!hover&&!document.hidden&&Date.now()>rest&&!rail.matches(':focus-within'))step(1)},4000);
 }
 </script>
