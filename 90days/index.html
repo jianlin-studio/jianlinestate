@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>房仲新手的前 90 天｜見林說地產 互動體驗遊戲</title>
+<meta name="claude:search" content="手機可玩的情境抉擇遊戲，讓想當房仲的人先體驗入行前 90 天。玩家選年齡與預備金，每一幕選配速、安排開發與廣告、約客人看屋，處理十四個實務情境，可以呼叫學長姊協助，最後看適性報告和進修建議。每個情境都有橙黃色系的場景插畫。也可以叫做房仲模擬器、職涯體驗遊戲、文字冒險。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<style>
+/* 用色依永義標誌：橙黃 #f9be00 ＋ 暖灰棕字；不用綠色（住商、信義的顏色） */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1815);--ink:light-dark(#2b2622,#f2ede4);--soft:light-dark(#6b6258,#b9ae9e);--yel:#f9be00;--on:#2b2622;--pick:#ffe08a;--foot:#4a443d;--sage:light-dark(#fdf4dd,#2b251c);--line:light-dark(#e6dac0,#4a4132);--acc:light-dark(#955800,#ffcf5c);--bad:light-dark(#a8371f,#f0a08c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:"Noto Serif TC","Noto Sans TC",serif;line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.15}h2{font-size:26px}h3{font-size:18px}
+p{margin:0}
+#scene{background:#f7e3ae;line-height:0}
+#scene svg{width:100%;max-width:1900px;margin:auto;height:clamp(180px,34vh,320px);display:block}
+#hud{background:var(--yel);color:var(--on);padding:10px 16px 14px}
+#hud>div{max-width:640px;margin:auto}
+.ownrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}.ownrow .own{margin:0}#redo{flex:none;min-height:44px;padding:6px 14px;background:transparent;color:var(--on);border-color:#2b2622a0}#redo:focus-visible{outline-color:var(--on)}
+#sure{width:min(calc(100% - 32px),400px);border:0;border-radius:14px;padding:22px 20px;background:var(--bg);color:inherit}#sure::backdrop{background:#000a}#sure h2{margin:0 0 10px}.sure{display:grid;gap:10px;margin-top:18px}.sure button{text-align:center}#stay{background:var(--yel);color:#2b2622;border-color:var(--yel);font-weight:700}
+.top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;font-size:14px}
+.stats i{display:block;height:6px;border-radius:3px;background:#2b262230;margin-top:3px;overflow:hidden}
+.stats i b{display:block;height:100%;background:#7a3f00;transition:width .4s}
+main{max-width:640px;margin:auto;padding:24px 16px 48px;display:grid;gap:18px}
+main:focus{outline:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:12px 16px;text-align:left}
+button:hover:not(:disabled){border-color:var(--acc);background:var(--sage)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--yel);border-color:var(--yel);color:#2b2622;font-weight:700;text-align:center}
+button.go:hover:not(:disabled){background:#ffd03a}
+button small{display:block;color:var(--soft);font-size:14px;line-height:1.5}
+.list{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.soft{color:var(--soft);font-size:15px}
+.note{background:var(--sage);border-radius:10px;padding:14px 16px}
+.note h3{margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border-radius:99px;padding:2px 12px;background:var(--sage);font-size:15px}
+.chips .m{color:var(--bad)}.chips .p{color:var(--acc)}
+.fun{display:grid;gap:10px}.fun div{display:grid;grid-template-columns:5em minmax(0,1fr) 3.5em;gap:10px;align-items:center}.fun i{height:22px;background:var(--sage);border-radius:4px;overflow:hidden}.fun b{display:block;height:100%;background:var(--yel)}.fun strong{text-align:right}
+.got{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.got div{background:var(--sage);border-radius:10px;padding:10px 16px}.got strong{font-size:26px;line-height:1.3}.got span{display:block;color:var(--soft);font-size:15px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.slots span{border:1.5px dashed var(--line);border-radius:10px;height:48px;display:grid;place-items:center;color:var(--soft)}
+.slots .on{background:var(--pick);border:0;color:var(--on);font-weight:700;min-height:48px;padding:4px 6px;display:flex;align-items:center;justify-content:center;gap:5px}.slots .on:hover{background:#ffd566}.slots .on i{font-style:normal;font-weight:400;font-size:18px;line-height:1}
+ol{margin:0;padding-left:1.4em}ol li{padding:5px 0}ol small{display:block;color:var(--soft);font-size:14px}
+footer{background:var(--foot);color:#f3ead9;font-size:14px;padding:22px 16px}
+footer div{max-width:640px;margin:auto}footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.own{font-size:14px;margin-top:8px}
+.pace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pace button{text-align:center;padding:10px 6px}.pace [aria-pressed=true]{background:var(--pick);color:var(--on);border-color:#b86e00;box-shadow:inset 0 0 0 1px #b86e00;font-weight:700}.pace [aria-pressed=true] small{color:#5a4720;font-weight:400}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:8px}.log li{background:var(--sage);border-radius:10px;padding:10px 14px}.log .y{background:var(--yel);color:#2b2622}
+.help{border-style:dashed;border-color:var(--acc)}.help[aria-pressed=true]{background:var(--yel);border:1px solid var(--yel);color:#2b2622}.help[aria-pressed=true]:hover{background:#ffd03a}.help[aria-pressed=true] small{color:#2b2622}.bad b,.warn{color:var(--bad)}.log small{color:inherit}
+.fun small{display:inline;font-weight:400}.bars>div{grid-template-columns:5em 1fr}.score{display:flex;align-items:baseline;gap:6px}.score strong{font-size:56px;line-height:1}.score b{margin-left:10px;background:var(--yel);color:#2b2622;border-radius:99px;padding:2px 14px}
+.sex{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sex button{text-align:center}.sex [aria-pressed=true]{background:var(--pick);color:var(--on);border-color:#b86e00;box-shadow:inset 0 0 0 1px #b86e00;font-weight:700}
+.when{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.when button{text-align:center;padding:8px 4px}.when [aria-pressed=true]{background:var(--pick);color:var(--on);border-color:#b86e00;box-shadow:inset 0 0 0 1px #b86e00;font-weight:700}
+/* 開場介紹：畫面放大，小動畫只用位移和透明度；裝置設定減少動態時停在最後的樣子 */
+#scene.big svg{height:clamp(240px,42vh,440px)}
+.intro{display:grid;gap:18px;text-align:center}.intro h2{font-size:min(26px,6.6vw);min-height:2.6em;display:grid;place-content:center;white-space:pre-line}
+.bars4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.bars4 i{height:5px;border-radius:3px;background:var(--line);overflow:hidden}.bars4 .on::before{content:"";display:block;height:100%;background:var(--acc)}
+#skip{position:absolute;top:12px;right:12px;min-height:44px;padding:6px 16px;border-radius:99px;background:#fff;color:#2b2622;border-color:#2b262240}
+@media(prefers-reduced-motion:no-preference){
+.bars4 .now::before{animation:fill var(--t) linear both;transform-origin:left}
+.fade{animation:fade .5s ease-out both}
+.walk{animation:walk 2.6s ease-out both}.bob{animation:bob .32s ease-in-out 8 alternate}
+.pop{animation:pop .45s ease-out both;animation-delay:var(--d,0s)}
+.gone{animation:gone .5s ease-in both;animation-delay:var(--d,0s)}
+.spin{animation:spin 3.4s linear both}
+.day{animation:day .9s linear;animation-delay:var(--d,0s)}}
+.day{opacity:0}
+@keyframes fill{from{transform:scaleX(0)}}
+@keyframes fade{from{opacity:0}}
+@keyframes walk{from{transform:translateX(-230px)}}
+@keyframes bob{to{transform:translateY(-3px)}}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+@keyframes gone{to{opacity:.16;transform:translateY(8px)}}
+@keyframes spin{from{transform:rotate(-720deg)}}
+@keyframes day{0%,99%{opacity:1}100%{opacity:0}}
+/* 玻璃感視窗：玩法介紹、詢問、綜合評分 */
+.glass{border:1px solid light-dark(#ffffffd9,#ffffff33);border-radius:18px;background:light-dark(#ffffffc7,#1b1815c7);color:var(--ink);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 12px 40px #0000004d;padding:22px 20px}
+.glass button{background:light-dark(#ffffffb3,#1b1815b3);text-align:center}.glass button.go{background:var(--yel)}.glass h2{margin:0 0 8px}
+#askGuide,#sum{width:min(calc(100% - 32px),420px)}#askGuide::backdrop,#sum::backdrop{background:#2b262266}
+.acts{display:grid;gap:10px;margin-top:18px}
+#sum{text-align:center}#sum .grade{font-size:84px;line-height:1;font-weight:700;margin:8px 0 10px}#sum .tag{display:inline-block;background:var(--yel);color:#2b2622;border-radius:99px;padding:2px 16px;font-weight:700}#sum .kind{margin:14px 0 4px;font-weight:700}
+#tour{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden;color:var(--ink)}#tour::backdrop{background:transparent}
+#hole{position:absolute;border-radius:14px;box-shadow:0 0 0 3px var(--yel),0 0 0 200vmax #2b2622a6;pointer-events:none}
+#tip{position:absolute;left:16px;right:16px;max-width:460px;margin:auto}#tip .soft{margin-bottom:4px}#tip .two{margin-top:14px}#tipX[hidden]+#tipOk{grid-column:1/-1}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px}#guide{flex:none;min-height:44px;padding:6px 14px;font-size:15px}
+/* 排進行程：變色、彈一下，右上角小窗跟著捲動 */
+.list .sel{background:var(--pick);color:var(--on);border-color:#b86e00}.list .sel small{color:#5a4720}.list .sel:disabled{opacity:.75}.list .sel:hover:not(:disabled){background:#ffd566}
+.list button .cnt{float:right;margin-left:8px;background:#2b2622;color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700}
+#jump{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(12px,calc(50vw - 308px));min-height:44px;padding:6px 16px;border-radius:99px;border:2px solid #fff;background:#2b2622;color:#fff;box-shadow:0 4px 14px #0000004d;font-size:15px}#jump b{font-size:19px}#jump.full{background:var(--yel);color:#2b2622}
+.tools{display:flex;gap:8px;flex:none}#snd{min-height:44px;width:44px;padding:0;display:grid;place-items:center;background:transparent;color:var(--on);border-color:#2b2622a0}#snd svg{width:22px;height:22px}
+@media(prefers-reduced-motion:no-preference){.hit{animation:hit .38s ease-out}.bump b{display:inline-block;animation:bump .34s ease-out}}
+@keyframes hit{0%{background:var(--yel);transform:scale(.96)}55%{background:#ffd03a;transform:scale(1.02)}}
+@keyframes bump{40%{transform:scale(1.5)}}
+</style>
+<meta name="description" content="想當房仲，撐得過 90 天嗎？手機免下載的情境小遊戲，10 分鐘體驗新人前三個月：開發、打廣告、帶看、議價，最後看綜合評分與進修建議。見林說地產製作。">
+<link rel="canonical" href="https://jianlinestate.com/90days/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="見林說地產">
+<meta property="og:title" content="想當房仲，撐得過 90 天嗎？｜房仲新手的前 90 天">
+<meta property="og:description" content="想當房仲，撐得過 90 天嗎？手機免下載的情境小遊戲，10 分鐘體驗新人前三個月：開發、打廣告、帶看、議價，最後看綜合評分與進修建議。見林說地產製作。">
+<meta property="og:url" content="https://jianlinestate.com/90days/">
+<meta property="og:image" content="https://jianlinestate.com/90days/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<div id="hud" hidden></div>
+<main id="app" tabindex="-1"></main>
+<dialog id="sure" aria-labelledby="sureTitle" aria-describedby="sureText"><h2 id="sureTitle">要從頭開始嗎？</h2><p id="sureText"></p><div class="sure"><button id="stay" type="button">繼續玩</button><button id="wipe" type="button">清掉進度，重新開始</button></div></dialog>
+<dialog id="askGuide" class="glass" aria-labelledby="askT"><h2 id="askT">第一次玩嗎？</h2><p>花半分鐘，帶你看一遍畫面上每個欄位在做什麼。</p><div class="acts"><button id="askYes" class="go" type="button">好，帶我看</button><button id="askNo" type="button">不用，直接開始</button></div></dialog>
+<dialog id="tour" aria-labelledby="tipT"><div id="hole"></div><div id="tip" class="glass"><p class="soft" id="tipN"></p><h2 id="tipT"></h2><p id="tipP" aria-live="polite"></p><div class="two"><button id="tipX" type="button">略過</button><button id="tipOk" class="go" type="button"></button></div></div></dialog>
+<dialog id="sum" class="glass" aria-labelledby="sumT"></dialog>
+<footer><div>
+<p><a href="https://jianlinestate.com/">← 回見林說地產首頁</a>｜<a href="https://www.instagram.com/jianlinestate/" rel="noopener">@jianlinestate</a></p>
+<p>加盟店：永義房屋楠梓藍田大學加盟店｜經紀業：東泰資產管理有限公司<br>經紀人：許泓翔(111)高市字第01475號<br>經紀營業員：柯建麟(103)登字第269720號｜0955-263-019</p>
+<p style="margin-top:10px;color:#cfc4b0">僅供娛樂用途，事件內容如有雷同，純屬巧合!</p>
+</div></footer>
+<script>
+/*ENGINE*/
+const DATA={"標題":"房仲新手的前 90 天","開場介紹":[{"文字":"今天，是你當房仲的第一天。","秒":3.6},{"文字":"位子有了，電話有了。\n客戶和物件，還沒有。","秒":4},{"文字":"你準備了 {月} 個月的生活費。\n獎金要等成交後才領得到。","秒":4.6},{"文字":"接下來 90 天，你會怎麼跑？","秒":0}],"起始":{"體力":8,"信任":3,"專業":2,"熱忱":7},"預備金選項_月":[1,3,6],"領獎金_月":{"現金":2,"貸款":4},"每幕":{"幕數":3,"涵蓋月數":1},"行動":{"開發買賣":{"說明":"找想賣房的屋主"},"開發出租":{"說明":"找想出租的房東"},"打廣告":{"說明":"上架、發文，等客人來電"},"回報進度":{"說明":"跟屋主、房東、買方回報。太久沒回報，案件會被同業接走"},"演練應對":{"說明":"重複練習，修正自己的服務和應對流程"},"休息":{"說明":"睡飽一點，陪陪家人"}},"事件":[{"id":9,"幕":0,"名稱":"要不要跟我跑？","情境":"上班第一天，一位學長姊拉了張椅子坐到你旁邊：「前三個月很難熬，要不要跟我一起跑？成交的話，業績對半分。」","選項":[{"文字":"好，我跟你跑，每一件都對半分","效果":{"專業":1,"信任":1},"旗標":"陪跑","結果文":"學長姊把車鑰匙拿起來：「走，現在就去看房子。」"},{"文字":"謝謝，我想先自己試試看","效果":{"抗壓":1},"結果文":"學長姊笑了笑：「可以啊，遇到帶看或案子卡住，隨時叫我。」叫學長姊幫忙的那一件，業績對半分。"}],"現場":"有人陪跑，成交時業績對半分，換到的是看過完整的流程。各店分法不同，答應之前先講清楚。"},{"id":1,"幕":1,"名稱":"留了信，沒有人回","情境":"你找到一塊共有土地，地主住在不同地方。一位說暫時不處理，另外兩位不在家，你留了信和名片。十天過去，電話沒有響過。","選項":[{"文字":"再跑一趟，當面拜訪","機率":{"底":0.2,"信任":0.03},"成功":{"買賣":1,"抗壓":1,"體力":-1},"失敗":{"抗壓":1,"體力":-2},"成功文":"有一位在家，聽你說了十分鐘，願意先讓你處理他的部分。","失敗文":"還是沒人應門。你在門口站了一下，把名片又塞了一張。"},{"文字":"改成每月問一次，時間留給別的案子","效果":{"追蹤":1},"結果文":"你把它寫進追蹤清單，先去忙有回應的案子。"},{"文字":"算了，他們應該是不想賣","效果":{"抗壓":-1,"體力":1},"結果文":"你鬆了一口氣。只是手上的案子又少了一個可能。"}],"現場":"留信只是開始。一週內要二次聯繫，十天以上沒回應，就決定要追還是降級，不要一直掛在每天的待辦上。","考驗":"開發"},{"id":13,"幕":1,"名稱":"店頭教育訓練：委託書","情境":"早上店裡開教育訓練，店長講委託書和不動產說明書。你手機裡還有三則訊息沒回。","選項":[{"文字":"坐前排，把不懂的問完","效果":{"專業":2,"體力":-1},"結果文":"你問了五個問題。店長說：「會問的人，才會簽到委託。」"},{"文字":"邊聽邊回客戶訊息","效果":{"專業":1,"信任":1},"結果文":"重點有聽到，訊息也回了。筆記寫得有點亂。"},{"文字":"請假，出去跑開發","機率":{"底":0.2,"信任":0.03,"體力":0.01},"成功":{"出租":1,"抗壓":1,"體力":-1},"失敗":{"體力":-1},"成功文":"一位房東剛好在貼紅單，你幫他把膠帶撕好，談到了委託。","失敗文":"跑了一上午，沒有人想聊。訓練的內容得再找人問。"}],"現場":"前三個月以跑現場為主。教育訓練時，把當下用得到的問清楚就好，合約和法規的底線一定要懂。","考驗":"開發","挑燈":{"效果":{"信任":0.5,"專業":0.5,"熱忱":0.5},"名稱":"和學長姊挑燈夜戰","情境":"晚上店裡只剩你們兩個。學長姊陪你把委託書一條一條看過，不懂的地方當場問清楚。走出店門的時候，街上的店都關了。"}},{"id":2,"幕":1,"名稱":"先貼廣告，合約再補","情境":"有位屋主口頭答應給你賣，說週末再簽約。旁邊的同事說：「先貼上網啦，搶時間，合約之後再補。」","選項":[{"文字":"先貼，反正屋主答應了","機率":{"底":0.6},"成功":{"買賣":1,"守規":-2},"失敗":{"信任":-2,"守規":-2},"成功文":"週末順利簽了。這次沒事，不代表下次沒事。","失敗文":"屋主看到廣告已經上網，覺得你沒先說好，決定不簽了。","意外":{"機率":0.1,"效果":{"專業":-1,"熱忱":-2,"守規":-2},"文":"廣告被同業截圖檢舉。店長把你找進辦公室，問你委託書在哪裡，你答不出來。"}},{"文字":"今晚就帶委託書過去簽","機率":{"底":0.5,"信任":0.04},"成功":{"買賣":1,"守規":1,"體力":-1},"失敗":{"守規":1,"體力":-1},"成功文":"屋主在餐桌上簽了名。這張委託是你親手簽回來的。","失敗文":"屋主說太太還沒同意，要再想想。你白跑一趟，但沒有踩線。"},{"文字":"等週末簽完再上","機率":{"底":0.45},"成功":{"買賣":1,"守規":1},"失敗":{"守規":1},"成功文":"週末如期簽約，晚了幾天上架。","失敗文":"週末前，屋主先簽給別家了。"}],"現場":"要先拿到書面委託，才能打廣告和仲介。違反經紀業管理條例的罰則 6 萬起，同業一截圖就能檢舉。","考驗":"開發"},{"id":4,"幕":1,"名稱":"水電管線換過嗎？","情境":"帶看快結束，買方看起來很喜歡，突然問：「這間水電管線有換過嗎？」你知道沒有。","選項":[{"文字":"直接說沒換過，並說明大概要花多少","機率":{"底":0.3,"專業":0.08},"成功":{"信任":2,"買方":1,"守規":1},"失敗":{"信任":1,"守規":1},"成功文":"買方點點頭，說想帶家人再來看一次。","失敗文":"你答不出費用，買方說回去再算算看。至少他知道你沒騙他。"},{"文字":"說「這個我確認後回覆您」","效果":{"追蹤":1,"信任":1,"體力":-1},"結果文":"你查好屋況和行情，隔天回電。買方願意繼續聊。"},{"文字":"說「應該都還好」，把話題帶開","機率":{"底":0.5},"成功":{"買方":1,"守規":-2},"失敗":{"信任":-2,"守規":-2},"成功文":"買方沒有追問，還說想再看一次。你心裡一直記著這件事。","失敗文":"買方自己問了管理員，再也沒接你的電話。"}],"現場":"屋況問題先準備好數字，問到就能當場回答。改不了的缺點可以說明，不能隱瞞。","考驗":"專業","情況":[{"代號":"增建","比重":0.3333333333333333,"名稱":"這個地方算是增建嗎？","情境":"帶看快結束，買方看起來很喜歡，突然問：「這個地方算是增建嗎？」你知道後陽台是外推的，沒有登記。","選項":[{"文字":"直接說是增建，並說明這一塊沒有登記","機率":{"底":0.3,"專業":0.08},"成功":{"信任":2,"買方":1,"守規":1},"失敗":{"信任":1,"守規":1},"成功文":"買方點點頭，說想帶家人再來看一次。","失敗文":"買方問以後會不會被拆，你答不出來，他說回去再想想。至少他知道你沒騙他。"},{"文字":"說「這個我確認後回覆您」","效果":{"追蹤":1,"信任":1,"體力":-1},"結果文":"你查了權狀和建物測量成果圖，隔天回電說明。買方願意繼續聊。"},{"文字":"說「大家都是這樣用」，把話題帶開","機率":{"底":0.5},"成功":{"買方":1,"守規":-2},"失敗":{"信任":-2,"守規":-2},"成功文":"買方沒有追問，還說想再看一次。你心裡一直記著這件事。","失敗文":"買方自己去查了登記資料，再也沒接你的電話。"}],"現場":"增建沒有登記，不算在權狀坪數裡，也可能被認定是違建。不動產說明書要寫清楚，帶看時問到就直接講。"},{"代號":"格局","比重":0.3333333333333333,"名稱":"格局有修改過嗎？","情境":"帶看快結束，買方看起來很喜歡，突然問：「這屋內格局有修改過嗎？」你知道原本是三房，屋主打通成兩房。","選項":[{"文字":"直接說改過，並說明原本的格局","機率":{"底":0.3,"專業":0.08},"成功":{"信任":2,"買方":1,"守規":1},"失敗":{"信任":1,"守規":1},"成功文":"買方點點頭，說想帶家人再來看一次。","失敗文":"買方問當初拆的是哪一種牆，你答不出來，他說回去再想想。至少他知道你沒騙他。"},{"文字":"說「這個我確認後回覆您」","效果":{"追蹤":1,"信任":1,"體力":-1},"結果文":"你問了屋主，也找出原本的平面圖，隔天回電說明。買方願意繼續聊。"},{"文字":"說「應該沒有吧」，把話題帶開","機率":{"底":0.5},"成功":{"買方":1,"守規":-2},"失敗":{"信任":-2,"守規":-2},"成功文":"買方沒有追問，還說想再看一次。你心裡一直記著這件事。","失敗文":"買方拿原本的平面圖來比對，再也沒接你的電話。"}],"現場":"格局改過，先跟屋主問清楚動了哪些牆、有沒有申請。拆到不能動的牆，會影響房子的安全，不能瞞著買方。"}]},{"id":10,"幕":2,"名稱":"第一次值班，電話響了","情境":"你開始排班顧店。電話響起：「請問你們網路上那間三房還在嗎？多少錢？」","選項":[{"文字":"報完價格，問他還有沒有問題","機率":{"底":0.1,"專業":0.03},"成功":{"來電":1,"買方":1},"失敗":{"來電":1},"成功文":"他主動說：「那我週六可以看嗎？」","失敗文":"「好，謝謝。」電話掛了，你連他姓什麼都不知道。"},{"文字":"回答完，再問他想找怎樣的房子，約時間看","機率":{"底":0.3,"信任":0.03,"專業":0.02},"成功":{"來電":1,"信任":1,"買方":1},"失敗":{"來電":1,"追蹤":1},"成功文":"他說家裡有長輩，需要電梯。你約好週六下午看屋。","失敗文":"他說先看看就好，不過留了電話給你。","另有":{"機率":0.2,"效果":{"來電":1,"信任":1,"買賣":1},"文":"聊著聊著，他說想換電梯大樓，現在住的公寓也要賣。你約時間過去看屋況，把委託簽了回來。"}},{"文字":"請學長姊協助接洽","效果":{"來電":1,"專業":1},"結果文":"你在旁邊聽完整通電話，把學長姊問的問題都抄了下來。"}],"現場":"接電話不只是回答問題。問到需求、留下聯絡方式、約好看屋時間，這通電話才有下一步。","考驗":"溝通","情況":[{"代號":"進店","比重":0.3,"名稱":"第一次值班，有人推門進來","情境":"你開始排班顧店。有位客人在櫥窗前看了很久，推門進來問：「外面貼的那間三房還在嗎？多少錢？」","選項":[{"文字":"報完價格，問他還有沒有問題","機率":{"底":0.1,"專業":0.03},"成功":{"來電":1,"買方":1},"失敗":{"來電":1},"成功文":"他主動說：「那我週六可以看嗎？」","失敗文":"「好，謝謝。」他看了一眼手錶就走了，你連他姓什麼都不知道。"},{"文字":"請他坐下，問他想找怎樣的房子，約時間看","機率":{"底":0.3,"信任":0.03,"專業":0.02},"成功":{"來電":1,"信任":1,"買方":1},"失敗":{"來電":1,"追蹤":1},"成功文":"他說家裡有長輩，需要電梯。你約好週六下午看屋。","失敗文":"他說先看看就好，不過留了電話給你。","另有":{"機率":0.4,"效果":{"來電":1,"信任":1,"買賣":1},"文":"聊著聊著，他說想換電梯大樓，現在住的公寓也要賣。你約時間過去看屋況，把委託簽了回來。"}},{"文字":"請學長姊協助接洽","效果":{"來電":1,"專業":1},"結果文":"學長姊倒了杯水，請客人坐下慢慢聊。你在旁邊聽，把學長姊問的問題都抄了下來。"}],"現場":"客人推門進來，先請他坐下。問到需求、留下聯絡方式、約好看屋時間，這次見面才有下一步。"}]},{"id":3,"幕":2,"名稱":"很多人看，沒有人打來","情境":"大樓物件上架兩週，三個平台加起來有五百多次瀏覽，來電是零。屋主傳訊息問：「最近有人要看嗎？」","選項":[{"文字":"多買一點廣告曝光","效果":{"信任":1,"體力":-1},"結果文":"瀏覽多了兩百次，電話還是沒響。屋主至少看到你有在動。"},{"文字":"重拍照片、重寫文案，把車位限制寫清楚","效果":{"專業":1,"買方":1,"守規":1,"體力":-2},"結果文":"你花了兩天重做。不能接受機械車位的人不再白問，有一組客人說想看房子。"},{"文字":"帶著數據找屋主談價格","機率":{"底":0.15,"專業":0.07},"成功":{"信任":2,"抗壓":1},"失敗":{"信任":-1,"抗壓":1},"成功文":"屋主看完數字沉默了一下，說：「那你覺得多少比較合理？」","失敗文":"屋主回你：「才兩週就叫我降價？」"}],"現場":"瀏覽低是曝光問題。瀏覽高卻沒有來電，問題通常在照片、文案或價格，再加廣告幫助不大。","考驗":"專業","沒物件":{"條件":"全部","幫忙":{"自力":1,"情境":"你手上還沒有物件。旁邊的新同事嘆了口氣：「我那間大樓上架兩週，五百多次瀏覽，一通電話都沒有。屋主又傳訊息來問，最近有沒有人要看。」","選項":[{"文字":"建議他多買一點廣告曝光","機率":{"底":0.1},"成功":{"體力":-1,"人情":1},"失敗":{"體力":-1},"成功文":"多出來的曝光，剛好碰到一組想找大樓的客人。新同事一直跟你道謝。","失敗文":"瀏覽多了兩百次，電話還是沒響。新同事看起來更煩惱了。"},{"文字":"陪他重拍照片、重寫文案，把車位限制寫清楚","機率":{"底":0.3,"專業":0.05},"成功":{"專業":1,"體力":-2,"人情":1},"失敗":{"專業":1,"體力":-2},"成功文":"你們花了兩天重做，有一組客人說想看房子。新同事說：「這次多虧有你。」","失敗文":"你們花了兩天重做，電話還是沒響。新同事說：「至少我知道照片要怎麼拍了。」"},{"文字":"幫他整理數據，陪他找屋主談價格","機率":{"底":0.15,"專業":0.07},"成功":{"專業":1,"抗壓":1,"體力":-1,"人情":1},"失敗":{"抗壓":1,"體力":-1},"成功文":"屋主看完數字沉默了一下，說：「那你們覺得多少比較合理？」新同事鬆了一口氣。","失敗文":"屋主說：「才兩週就叫我降價？」新同事苦笑：「還好有你陪我。」"}]},"旁觀":{"情境":"你手上還沒有物件。新同事的大樓上架兩週，五百多次瀏覽，一通電話都沒有，屋主又一直問。新同事來找學長姊幫忙，你也跟著去看。","選項":[{"文字":"站在旁邊，看學長姊怎麼處理","效果":{"專業":2},"結果文":"學長姊沒有急著加廣告，先重看每一張照片、問清楚車位限制，再拿瀏覽數據跟屋主談。你把每一句應對都抄了下來。"}]}}},{"id":14,"幕":2,"名稱":"店頭教育訓練：議價演練","情境":"店長演很難談的屋主，問：「誰要上來試試看？」全場突然很安靜。","選項":[{"文字":"舉手上台","效果":{"專業":2,"抗壓":1,"體力":-1},"結果文":"你講到一半卡住，大家都笑了。下台後，你記得每一句該怎麼接。"},{"文字":"坐著抄筆記","效果":{"專業":1},"結果文":"你抄了滿滿兩頁，決定下次一定要試一次。"},{"文字":"假裝接電話，走出去","效果":{"抗壓":-1,"體力":1},"結果文":"走廊很安靜。你聽見裡面傳來笑聲。"}],"現場":"在店裡講錯沒關係，在屋主面前講錯就很難補。演練就是拿來出錯的。"},{"id":5,"幕":2,"名稱":"我回家簽，你放心","情境":"共有土地的授權書只差一位。他很客氣地說：「我帶回家簽，你放心。」一週後，還沒有消息。","選項":[{"文字":"約時間，帶著文件過去當場簽","機率":{"底":0.35,"信任":0.05},"成功":{"買賣":1,"追蹤":1,"體力":-1},"失敗":{"追蹤":1,"體力":-2},"成功文":"他翻到最後一頁，問了兩個問題，簽了。","失敗文":"他說還要問過兄弟。你知道這件事還沒完。"},{"文字":"傳訊息提醒他","機率":{"底":0.3,"信任":0.03},"成功":{"買賣":1},"失敗":{"信任":0},"成功文":"他拍照傳回來，簽好了。","失敗文":"已讀，沒有回。"},{"文字":"不好意思催，再等等","效果":{"抗壓":-1,"追蹤":-1,"信任":-1},"結果文":"又過了兩週。其他共有人開始問你：「到底賣不賣？」"}],"現場":"口頭答應不等於簽了。對方說回家簽，當下就約好收件的日期。","考驗":"追蹤"},{"id":6,"幕":3,"名稱":"委託剩三十天","情境":"你手上一間房子的委託下個月到期。上架很久了，沒什麼進展，你有點不敢面對屋主。","選項":[{"文字":"整理數據，約屋主談續約和價格","機率":{"底":0.25,"專業":0.05,"信任":0.03},"成功":{"信任":2,"抗壓":1,"體力":-1},"失敗":{"抗壓":1,"體力":-1,"買賣":-1},"失敗旗標":"委託流失","成功文":"屋主同意調整價格，也願意再給你一段時間。","失敗文":"屋主決定換別家試試。至少你知道原因。"},{"文字":"先報告近況，不提價格","機率":{"底":0.3,"信任":0.05},"成功":{"信任":1,"追蹤":1},"失敗":{"信任":-1,"追蹤":1,"買賣":-1},"失敗旗標":"委託流失","成功文":"屋主續約了，價格沒動。問題往後延了三個月。","失敗文":"屋主說：「這些我都知道，然後呢？」"},{"文字":"先不提，等屋主自己說","效果":{"追蹤":-2,"抗壓":-1,"買賣":-1},"旗標":"委託流失","結果文":"幾週後，你在網路上看到同一間房子，掛的是別家的名字，價格還更低。"}],"現場":"委託到期前三十天，就要排續約和調價的談話。屋主後來肯降價給別人，有時只是因為之前沒有人跟他談。","考驗":"追蹤","沒物件":{"條件":"買賣","幫忙":{"自力":1,"情境":"你手上沒有買賣物件。新同事跑來問你：「我有一間房子的委託下個月到期，上架很久都沒進展，我不敢面對屋主，怎麼辦？」","選項":[{"文字":"幫他整理數據，陪他約屋主談續約和價格","機率":{"底":0.25,"專業":0.05,"信任":0.03},"成功":{"專業":1,"抗壓":1,"體力":-1,"人情":1},"失敗":{"抗壓":1,"體力":-1},"成功文":"屋主同意調整價格，也願意再給一段時間。新同事說：「下次有屋主，我先介紹給你。」","失敗文":"屋主決定換別家試試。新同事說：「至少我知道原因了。」"},{"文字":"建議他先報告近況，不提價格","機率":{"底":0.3,"信任":0.05},"成功":{"追蹤":1,"人情":1},"失敗":{"追蹤":1},"成功文":"屋主續約了，價格沒動。新同事鬆了一口氣，說欠你一次。","失敗文":"屋主說：「這些我都知道，然後呢？」新同事不知道怎麼接。"},{"文字":"跟他說，等屋主自己提就好","效果":{"追蹤":-1,"抗壓":-1},"結果文":"幾週後，同一間房子掛上別家的名字，價格還更低。新同事沒有再來問你。"}]},"旁觀":{"情境":"你手上沒有買賣物件。新同事有一間房子的委託下個月到期，不敢面對屋主，來請學長姊幫忙。你也跟著去看。","選項":[{"文字":"坐在旁邊，看學長姊怎麼跟屋主談","效果":{"專業":2},"結果文":"學長姊先謝謝屋主的信任，再拿出瀏覽和帶看的紀錄，一項一項說明。等屋主問「那怎麼辦？」，才談到價格。你把順序記了下來。"}]}}},{"id":11,"幕":3,"名稱":"最低多少可以買到？","情境":"值班電話又響了。客戶劈頭就問：「乾脆一點，直接跟我說，最低多少可以買到？」","選項":[{"文字":"自己亂說一個數字","效果":{"來電":1,"信任":-2,"熱忱":-1},"結果文":"客戶聽完，出了一個更低的價格。你沒辦法跟屋主交代，也後悔自己把話說得太快。"},{"文字":"先邀客戶看房子，再談價格","機率":{"底":0.25,"信任":0.03,"專業":0.02},"成功":{"來電":1,"守規":1,"買方":1},"失敗":{"來電":1,"守規":1},"成功文":"「好吧，那我先看看。」你們約了明天傍晚。","失敗文":"他說那就不用了。至少你沒有亂開價格。"},{"文字":"給他附近的實價登錄，讓他自己判斷","機率":{"底":0.2,"專業":0.05},"成功":{"來電":1,"信任":1,"買方":1},"失敗":{"來電":1,"追蹤":1},"成功文":"他隔天回電：「你給的資料很清楚，我想看一下。」","失敗文":"他說會研究看看。你把他記進追蹤清單。"}],"現場":"不確定的價格不要亂說，屋主最低願意賣多少，也不能告訴買方。改給實價登錄這類公開資料，買方有依據，你也不會失去屋主的信任。","考驗":"溝通"},{"id":12,"幕":3,"名稱":"值班一整天，電話沒響","情境":"今天的值班很安靜。你看了三次電話線有沒有插好。","選項":[{"文字":"翻出以前來電的名單，一個一個打","機率":{"底":0.25,"信任":0.03},"成功":{"追蹤":1,"抗壓":1,"買方":1},"失敗":{"追蹤":1,"抗壓":1},"成功文":"有位客人說：「你還記得我喔！我還在找。」","失敗文":"多半沒接。有一位跟你聊了五分鐘，說年後再找。"},{"文字":"重寫一篇物件文案","效果":{"專業":1},"結果文":"你把開頭改了六次，終於寫出自己也想點進去的一句。"},{"文字":"泡杯茶，早點下班休息","效果":{"體力":2},"結果文":"你難得準時回家吃晚飯，家人很驚訝。"}],"現場":"沒有電話的值班日，最適合回頭聯絡以前的客人。","考驗":"追蹤"},{"id":7,"幕":3,"名稱":"只差六十萬","情境":"終於有人出價。屋主要 800 萬，買方最多 740 萬，兩邊都說這是底線。談得成，就是一件買賣成交。","選項":[{"文字":"請兩邊各讓一半","成交機率":{"底":0.02,"信任":0.008,"買賣":0.01},"成功":{"信任":1},"失敗":{"體力":-1},"成功文":"兩邊都不太滿意，但都點頭了。","失敗文":"兩邊都覺得自己讓太多。屋主說：「我自己賣好了。」"},{"文字":"先問清楚兩邊真正在意什麼","成交機率":{"底":0,"信任":0.01,"專業":0.01},"成功":{"信任":2,"體力":-1},"失敗":{"信任":1,"體力":-2},"成功文":"屋主在意的是交屋時間，買方在意的是整修費。你用條件補上了價差。","失敗文":"你問得很仔細，價差還是在那裡。買方說下次有合適的再找你。"},{"文字":"跟屋主說「再不賣就沒人買了」","成交機率":{"底":0.08,"買賣":0.01},"成功":{"信任":-3,"守規":-1},"失敗":{"信任":-3,"守規":-1},"成功文":"屋主簽了，但沒有再對你笑過。","失敗文":"屋主聽完，把你的電話設成靜音。"}],"現場":"價差談不攏，屋主最後決定自己賣，實務上就遇過。做對了，也可能沒有成交。","考驗":"溝通","沒物件":{"條件":"買賣","幫忙":{"情境":"你的買方看上同事的房子，終於出價了。屋主要 800 萬，買方最多 740 萬，兩邊都說這是底線。談得成，就是一件買賣成交，業績跟同事分。"},"旁觀":{"情境":"你的買方看上同事的房子，終於出價了。屋主要 800 萬，買方最多 740 萬，兩邊都說這是底線。談得成，就是一件買賣成交，業績跟同事分。"}}},{"id":8,"幕":3,"名稱":"簽約後的一封公文","情境":"店裡一件已經簽約的案子被客戶申訴，你當時有一起帶看。店長請你協助說明經過。","選項":[{"文字":"把人、時間、經過整理成時間軸","效果":{"專業":1,"追蹤":1,"守規":1,"體力":-2},"結果文":"你翻了三個晚上的訊息紀錄。律師說，這份很有用。"},{"文字":"自己打給客戶，解釋合約條款","機率":{"底":0.15,"信任":0.03},"成功":{"信任":1,"體力":-1,"守規":-1},"失敗":{"信任":-2,"體力":-2,"守規":-1},"成功文":"客戶願意聽，但店長提醒你：條款不要自己解釋。","失敗文":"客戶錄了音，事情變得更複雜。"},{"文字":"說自己只是陪同，不清楚","效果":{"信任":-1,"抗壓":-1},"結果文":"這句話沒有錯。之後店長沒有再找你一起帶看。"}],"現場":"先整理事實，法律條款交給律師和代書。有些案子最後會調解、解約，前面的努力不一定有收入。","考驗":"溝通"}],"結局":{"退場":{"名稱":"提早退場，另找工作","條件":"生活費用完，或加碼廣告後生活費剩 1 個月以下","文字":"你把生活費拿去加碼廣告，剩下的錢撐不到下一次成交。先找一份穩定的工作，把生活費存回來。想清楚了，這行還是可以再回來。","用完文字":"生活費用完了，撐不到下一筆獎金。先找一份穩定的工作，把生活費存回來。想清楚了，這行還是可以再回來。"},"沒上場":{"名稱":"還沒真正上場","條件":"三幕都沒有開發，也沒有打廣告","文字":"你把體力顧得很好，但這 90 天幾乎沒有主動去找客戶。下一輪每一幕至少安排一次開發或廣告，才會知道自己喜不喜歡這份工作。"},"業務":{"名稱":"跑得動的業務型","條件":"抗壓 2 以上、追蹤 3 以上、守規不為負、體力 1 以上","文字":"被拒絕以後你還會再去一次，也記得追蹤。這兩件事比口才更難教。下一步是找幾家店聊聊，把薪獎制度問清楚。"},"內勤行銷":{"名稱":"更適合內勤或行銷","條件":"抗壓為負、專業 4 以上","文字":"你願意把資料和專業做好，但面對拒絕時會想退開。不動產這行也需要文案、行政和行銷，不一定要站第一線。"},"衝刺":{"名稱":"做得勤，續航不足","條件":"體力歸 0","文字":"你把時間排得很滿，體力卻先見底了。業務工作像長跑比賽，體力和速度要一起分配。先學會配速，再談衝業績。"},"師傅":{"名稱":"先跟一位師傅","條件":"其他","文字":"你已經有自己的長處，剛入行最需要的，是有人帶你把流程走完。挑店的時候，有沒有人願意帶你，比獎金成數更重要。"}},"預備金評語":{"用完":"生活費在第 90 天之前就見底，最後靠租賃獎金才接上。","剛好":"撐到第 90 天，生活費也剛好歸零。","足夠":"到第 90 天，生活費還有剩。"},"廣告":{"每次觸及":6,"來電機率":{"底":0.16,"專業":0.03},"約看機率":{"底":0.25,"信任":0.03},"租客比重":2,"連續沒來電熱忱":[-2,-3]},"陪跑":{"每幕體力":1.5,"每幕專業":0,"每幕熱忱":0.75,"分業績":0.5},"年齡":[{"名稱":"20–29 歲","休息":5,"信任倍率":0.8,"親友":0.04,"溝通不良":0.06,"校準":0.018},{"名稱":"30–39 歲","休息":4,"信任倍率":1,"親友":0.1,"溝通不良":0,"校準":0.007},{"名稱":"40 歲以上","休息":3,"信任倍率":1.3,"親友":0.18,"溝通不良":0,"校準":0.006}],"配速":[{"名稱":"慢跑","行動點":4,"體力":1.5,"說明":"做 4 件事，邊跑邊恢復"},{"名稱":"配速跑","行動點":5,"體力":-1,"說明":"做 5 件事，穩穩前進"},{"名稱":"衝刺","行動點":8,"體力":-4,"說明":"做 8 件事，很耗體力"}],"開發":{"買賣":{"底":0.05,"體力":0.015,"信任":0.03,"專業":0.02},"出租":{"底":0.35,"體力":0.015,"信任":0.03,"專業":0.02}},"帶看":{"買方":{"底":0,"信任":0.0028,"專業":0.002},"租客":{"底":0.2,"信任":0.02,"專業":0.01},"體力":-0.5},"出租入帳_月":0.5,"介紹機率":0.1,"熱忱評語":{"高":"跑完 90 天，你還想繼續。這份熱忱很珍貴，記得留體力給它。","中":"你還在考慮。找一位正在做這行的人聊聊，會比多想一個月有用。","低":"你現在比較想停下來。先弄清楚是不喜歡這份工作，還是只是太累了。"},"溝通不良":{"各幕機率":[0.3,0.2,0.1],"成功率打折":0.6},"協助":{"事件":0.1,"買方":0.01,"租客":0.08,"成交":0.02},"成交經驗":{"買賣":0.05,"出租":0.015,"上限":0.15},"成交熱忱":{"買賣":3,"出租":1},"溝通不良說法":["你急著介紹優點，沒聽見對方問了兩次管理費。","你講了一串專業名詞，對方點點頭，其實沒聽懂。","你把坪數講反了，又花了十分鐘解釋。","對方說「再看看」，你以為是有興趣。","你一緊張，講得比平常快一倍。"],"請教":[{"問":"第一年最難熬的是什麼？","答":"沒有成交的那幾個月。我後來每天只問自己一件事：今天有沒有多認識一個人？"},{"問":"被屋主拒絕怎麼辦？","答":"他拒絕的是今天這個時間，不一定是你這個人。隔一陣子，帶著新的行情再去一次。"},{"問":"帶看前要準備什麼？","答":"先自己走一遍。哪裡會漏水、哪裡採光最好，你要比客人先知道。"},{"問":"客人一直說再考慮，要追嗎？","答":"要追，但不要問「考慮得怎麼樣」。帶一個新資訊給他，他才有理由接你電話。"},{"問":"怎麼讓屋主願意調價？","答":"不要空手去談。把瀏覽數、來電數和附近成交價放在桌上，讓數字先說話。"},{"問":"有沒有想過不做了？","答":"有啊，好幾次。每次都是一通客人的感謝電話，把我留下來。"},{"問":"委託快到期，什麼時候談？","答":"到期前三十天就要談。等屋主先開口，通常已經有別家在談了。"},{"問":"成交之後就結束了嗎？","答":"沒有，成交才是服務的開始。後來介紹朋友給我的，都是交屋後還有聯絡的客人。"},{"問":"每天的時間怎麼安排？","答":"不外乎就是開發、行銷廣告、帶看、學習專業、熟悉服務流程......","第一幕":1}],"進修":{"溝通":{"課名":"先聽懂，再開口","做法":"每次帶看前寫下三個要問的問題，回來後記下客人的原話，看看自己漏聽了什麼。"},"開發":{"課名":"開發的開場白","做法":"準備三種開場白，各試十次，留下最多人願意聊下去的那一種。"},"專業":{"課名":"行情、稅務和屋況","做法":"一週弄懂一個主題，從實價登錄、房地合一稅、修繕費用開始，練到能用一分鐘講給家人聽。"},"追蹤":{"課名":"客戶追蹤","做法":"每天固定三十分鐘更新名單。有客人想看房子，當下就確認看屋時間；委託到期前三十天排好談話。"},"體力":{"課名":"配速和作息","做法":"每週先排好休息，再排工作。連續衝兩週，第三週就放慢。"},"守規":{"課名":"經紀業的底線","做法":"把書面委託、廣告刊登和底價保密的規定讀過一遍，不確定的先問店長。"},"時間":{"課名":"一天的時間表","做法":"先問清楚客戶幾點方便，再排拜訪。空檔把廣告補滿，睡前把今天的應對重練一次。"},"廣告":{"課名":"廣告文案和預算","做法":"先設好每個月的廣告費上限，跟生活費分開放。沒有人來電，先改照片、標題和價格，再考慮加錢。"}},"狀態倍率":{"底":0.3,"每分":0.1},"見底":{"信任":-1.5,"熱忱":-1.5,"生病次數":2,"病後體力":5},"二看":{"回來機率":0.25,"有回報再加":0.25,"成交加成":0.02},"未回報":{"被接走機率":[0.35,0.8]},"演練":{"溝通不良降低":0.05,"成功率":0.01,"專業":0.5},"理由":{"買方":[{"說":"我先請銀行估一下貸款，看能貸幾成。","短":"要先估貸款","回":1,"接":"幫他整理估貸款要的資料，約好哪一天聽結果。"},{"說":"我回去跟家人討論，下次再約來看。","短":"跟家人討論","回":1,"接":"當場先約好帶家人來看的時間。"},{"說":"最近股市跌太兇，頭期款卡在股票裡。","短":"錢卡在股市","回":0,"接":"不催他賣股票。問他預計什麼時候能進場，記下來定期聯絡。"},{"說":"這間風水不太合適。","短":"風水不合","回":0,"接":"不爭辯。問清楚在意的是方位還是格局，下次先幫他篩選。"},{"說":"我覺得房市還會再跌，再等等看。","短":"還會再跌","回":0,"接":"不預測漲跌。給他附近最近的成交價，讓他自己判斷。"},{"說":"管理費有點高，我再想想。","短":"管理費好高","回":1,"接":"把管理費包含的服務列出來，跟附近大樓比給他看。"},{"說":"我現在住的房子還沒賣掉。","短":"舊家還沒賣","回":1,"接":"問他舊家賣到哪一步，也許可以一起幫忙。"},{"說":"家人比較喜歡另外一間。","短":"喜歡另一間","回":0,"接":"問出他們喜歡那間的哪一點，照著那一點再找。"}],"租客":[{"說":"離公司有點遠，我再看幾間。","短":"有點遠","回":0,"接":"問他能接受的通勤時間，直接篩過再約。"},{"說":"房東可以養貓嗎？不行的話我再想想。","短":"可以養貓嗎","回":0,"接":"帶看前先問清楚寵物、開伙和租屋補助。"},{"說":"押金可以少一點嗎？","短":"押金少一點","回":0,"接":"先問他的預算，再回去問房東，不要自己答應。"}]},"時段":["早上","下午","傍晚","晚上"],"時間表":{"時段對":1.15,"撲空":0.5,"客戶":[{"誰":"退休的屋主","作息":"運動完精神最好，吃過午飯就要躺一下","時":[0]},{"誰":"種菜的地主","作息":"天沒亮就下田，太陽變大就收工回家","時":[0]},{"誰":"早餐店老闆","作息":"天沒亮就開店，打烊後才有空坐下來","時":[1]},{"誰":"市場攤商","作息":"收攤前別找他，吃完晚飯就睡了","時":[1,2]},{"誰":"接小孩的家長","作息":"孩子放學後會在公園玩，他就坐在旁邊","時":[2]},{"誰":"大夜班護理師","作息":"剛下班別吵他，上班前會先吃頓飯","時":[2]},{"誰":"科技業上班族","作息":"上班不接私人電話，加班是常態","時":[3]},{"誰":"工廠主管","作息":"產線沒停就走不開，下班要先回家吃飯","時":[3]},{"誰":"帶孫子的阿嬤","作息":"孫子送去幼兒園後，才有自己的時間","時":[0]},{"誰":"透天厝的房東","作息":"每天先掃門口、澆花，忙完就出門打牌","時":[0]},{"誰":"廟裡的委員","作息":"開了廟門會先泡茶，吃過午飯就忙廟務","時":[0]},{"誰":"小吃店老闆","作息":"用餐時間最忙，中間會休息備料","時":[1]},{"誰":"理髮店老闆","作息":"上午預約都排滿，吃過午飯客人最少","時":[1]},{"誰":"計程車司機","作息":"上下班時間都在載客，中間才會停下來休息","時":[1]},{"誰":"國小老師","作息":"學生還在就走不開，改完作業就回家煮飯","時":[2]},{"誰":"工地的工頭","作息":"收工後會在便利商店喝罐飲料再回家","時":[2]},{"誰":"遛狗的鄰居","作息":"太陽下山前，會牽狗繞公園走兩圈","時":[2]},{"誰":"補習班老師","作息":"學生都回家了，才有空講電話","時":[3]},{"誰":"五金行的夫妻","作息":"鐵門拉下來以後，才坐下來算帳聊天","時":[3]},{"誰":"雙薪家庭的爸爸","作息":"孩子睡著以後，才能好好講話","時":[3]}],"見面信任":0.5},"同事物件":{"分業績":0.5,"廣告客人":0.5},"評分":{"違規扣分":3,"違規最多扣":10,"評語":[[93,"A++","跑得又穩又遠","這一輪幾乎每一項都顧到了，下一個 90 天照這個節奏跑就好。"],[85,"A+","跑得很穩","客戶、體力和業績都有顧到，記得把這個節奏帶到下一個 90 天。"],[75,"A","表現很好","該做的事大多有做到，再多約幾組帶看，成績會更好。"],[65,"B","底子不錯","大部分都站得住，補強最低的那一項，會進步得很快。"],[50,"C","還在熱身","你已經看到這行的樣子，下一輪換個跑法試試看。"],[40,"D","還沒跑開","這一輪有幾項沒顧到，先挑一項補起來就好。"],[0,"E","先喘口氣","這一輪跑得很辛苦。先把體力和熱忱顧好，再談業績。"]],"建議":{"客戶信任":"每一幕留一件事回報進度，有客人想看房子，馬上確認看屋時間。","專業":"多安排演練應對，教育訓練坐到前排。","體力配速":"體力剩一半就先休息，不要連續衝刺。","熱忱":"找學長姊聊聊，也讓自己休息一下。","開發業績":"每一幕都要有開發，也要打廣告。"},"滿分":{"客戶信任":15,"專業":10,"體力配速":10,"熱忱":10,"開發業績":55},"開發業績算法":{"物件占比":0.3,"物件滿分間數":4,"帶看":3,"帶看上限":6,"業績":18,"滿":41},"退場最高":44,"沒上場最高":44},"加碼":{"花費_月":0.5,"波數":2,"退場線_月":1},"感覺":{"把握":[[0.45,"很有把握"],[0.22,"有機會"],[0,"把握不大"]],"狀態":[[7.5,"狀態很好，講話有精神"],[5.5,"狀態還不錯"],[3.5,"狀態普通，還在摸索"],[0,"狀態不好，做什麼都不太順"]]},"失信":{"收回":2,"熱忱":-1.5,"少做":1},"整幕休息":{"熱忱":-2}};
+const MAIN=['體力','信任','專業','熱忱'],CNT=['買賣','出租','買方','租客'];
+const zero=k=>Object.fromEntries(k.map(x=>[x,0]));
+function fresh(age,months){return{後扣:1,...DATA.起始,...zero([...CNT,'抗壓','追蹤','守規','幕','用完','累','委託流失','陪跑','來電','帶看數','流失','買賣成交','出租成交','介紹','待入帳','入帳','成交經驗','業績','合買賣','合出租','合買方','溝通不良','見底','本幕見底','見底累計','病假','生病','二看','暖買方','未回報','被接走','熟練','自售','開發次','廣告次','本幕休息','空轉','連空','連沒約','人情','謝禮','加碼','退場','失信','本幕失信','待談話','談話','收回買賣','收回出租',...Object.keys(DATA.進修).map(k=>'缺'+k)]),問過:[],年齡:age,預備金:months,起始預備金:months,配速:[],log:[]}}
+const ageOf=s=>DATA.年齡[s.年齡];
+/* 體力歸 0 的那一刻，信任和熱忱跟著掉 */
+function add(s,e){const v=s.體力,w=s.信任;add0(s,e);if(v>=.5&&s.體力<.5)bottom(s);if(w>=.5&&s.信任<.5)distrust(s)}
+/* 信任歸零：屋主收回委託，店長找去談話（下一幕少做事）；每幕最多一次 */
+function distrust(s){if(s.本幕失信)return;const F=DATA.失信;s.本幕失信=1;s.失信++;s.待談話=1;s.缺追蹤+=2;
+  for(const k of['買賣','出租']){const n=Math.min(F.收回,s[k]);s['收回'+k]=n;s[k]-=n;s['合'+k]=Math.min(s['合'+k],s[k])}add0(s,{熱忱:F.熱忱})}
+/* 每幕最多算一次；整幕都停在 0 也算 */
+function bottom(s){if(s.本幕見底)return;const w=s.信任;s.本幕見底=1;s.見底++;s.見底累計++;s.缺體力+=2;add0(s,{信任:DATA.見底.信任,熱忱:DATA.見底.熱忱});if(w>=.5&&s.信任<.5)distrust(s)}
+function add0(s,e){for(const k in e){s[k]+=k==='信任'&&e[k]>0?e[k]*ageOf(s).信任倍率:e[k];
+  if(MAIN.includes(k))s[k]=Math.max(0,Math.min(10,s[k]));if(CNT.includes(k))s[k]=Math.max(0,s[k])}}
+function prob(p,s,plus=0){let t=plus;for(const k in p)t+=k==='底'?p[k]:p[k]*s[k];return Math.max(.01,Math.min(.95,t*state(s)))}
+/* 狀態倍率：體力、信任、專業、熱忱的平均，乘上所有成功率 */
+const state=s=>DATA.狀態倍率.底+DATA.狀態倍率.每分*MAIN.reduce((a,k)=>a+s[k],0)/4;
+const actEvents=s=>DATA.事件.filter(e=>e.幕===s.幕).slice(s.病假?1:0);
+/* 手上沒有物件時，有些事件改成新同事的事：自己跑可以幫忙，有學長姊陪跑就在旁邊看 */
+const altOf=(s,e)=>{const a=e.沒物件;return!a||(a.條件==='買賣'?s.買賣:s.買賣+s.出租)>0?'':s.陪跑?'旁觀':'幫忙'};
+const variant=(s,e,k=altOf(s,e))=>k&&e.沒物件?{...e,...e.沒物件[k]}:e;
+/* 有學長姊陪同的教育訓練：晚上再一起讀一次 */
+const nightOf=(s,e,help)=>e.挑燈&&(s.陪跑||help)?e.挑燈:null;
+/* 同一個事件有好幾種情況時，進入事件才抽一種；0 是原本的情況 */
+const drawCase=(e,rng)=>{let x=rng();const c=e.情況||[];for(let i=0;i<c.length;i++)if((x-=c[i].比重)<0)return i+1;return 0};
+const caseOf=(e,k)=>k&&e.情況&&e.情況[k-1]?{...e,...e.情況[k-1]}:e;
+function startAct(s){s.謝禮=s.人情;s.人情=0;add(s,{買賣:s.謝禮});s.幕++;s.本幕見底=0;s.本幕失信=0;s.本幕休息=0;s.談話=s.待談話;s.待談話=0;s.入帳=s.待入帳;s.待入帳=0;s.預備金+=s.入帳;
+  s.病假=s.見底>=DATA.見底.生病次數?1:0;if(s.病假){s.見底=0;s.生病++;add(s,{體力:DATA.見底.病後體力})}
+  if(s.陪跑&&s.幕>1)add(s,{體力:DATA.陪跑.每幕體力,專業:DATA.陪跑.每幕專業,熱忱:DATA.陪跑.每幕熱忱})}
+const points=(s,pace)=>s.病假?Math.max(1,Math.round(DATA.配速[pace].行動點/2)):Math.max(1,DATA.配速[pace].行動點-(s.累?1:0)-(s.談話?DATA.失信.少做:0));
+const lift=s=>s.成交經驗+ageOf(s).校準+DATA.演練.成功率*Math.min(4,s.熟練);
+const devP=(s,t)=>prob(DATA.開發[t],s,s.成交經驗);
+/* 溝通不良：初期機率高，逐幕下降；有學長姊在場減半 */
+const misP=(s,help)=>Math.max(.03,DATA.溝通不良.各幕機率[Math.max(0,s.幕-1)]+ageOf(s).溝通不良-DATA.演練.溝通不良降低*s.熟練)*(help?.5:1);
+function talk(s,p,help,rng){if(rng()>=misP(s,help))return[p,''];s.溝通不良++;s.缺溝通++;const w=DATA.溝通不良說法;return[p*DATA.溝通不良.成功率打折,w[Math.floor(rng()*w.length)]]}
+/* 只算不靠運氣的部分，給畫面預覽用 */
+function cost(s,k){if(k.startsWith('開發'))add(s,{體力:-1});if(k==='回報進度')add(s,{信任:1,追蹤:1});if(k==='演練應對'){s.熟練++;add(s,{專業:DATA.演練.專業})}if(k==='休息')add(s,{體力:ageOf(s).休息,熱忱:s.本幕休息++?0:.5})}
+/* 開發對象：每次開發隨機遇到一位作息不同的人；vis 是 [{k 對象, t 選的時段}]，順序同開發行動 */
+function targets(n,rng){const a=DATA.時間表.客戶.map((_,i)=>i);for(let i=a.length;i>1;){const j=Math.floor(rng()*i--);[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
+/* 廣告一波一波算；連續第二波起沒人來電，熱忱大幅下降 */
+function adRun(s,waves,rng){const A=DATA.廣告,mate=s.買賣+s.出租===0,own=mate?{買賣:1,出租:1}:s,size=Math.round(A.每次觸及*(mate?DATA.同事物件.廣告客人:1)),pc=prob(A.來電機率,s),pb=prob(A.約看機率,s,s.成交經驗);let calls=0,booked=0,drop=0,wait=0;
+  for(let w=0;w<waves;w++){let c=0,k=0;for(let i=0;i<size;i++)if(rng()<pc){c++;if(rng()<pb){booked++;k++;s[rng()<own.出租*A.租客比重/(own.買賣+own.出租*A.租客比重)?'租客':'買方']++}}
+    calls+=c;if(k)wait=Math.max(wait,s.連沒約);s.連沒約=k?0:s.連沒約+1;if(c)s.連空=0;else if(++s.連空>1)drop+=A.連續沒來電熱忱[Math.min(s.連空-2,A.連續沒來電熱忱.length-1)]}
+  /* 只要這次有人約成，前面沒人打來就不扣熱忱 */
+  if(booked)drop=0;if(drop){add(s,{熱忱:drop});s.缺廣告++}s.來電+=calls;return{reach:waves*size,calls,booked,pc,pb,mate,drop,empty:s.連空,dry:s.連沒約,wait}}
+/* 拿生活費加碼廣告；剩到退場線以下就提早退場 */
+const canBoost=(s,ad)=>!!ad&&!(ad.last||ad).booked&&s.連空>0&&!s.退場&&s.預備金>=DATA.加碼.花費_月;
+function boost(s,rng){const B=DATA.加碼;s.預備金-=B.花費_月;s.加碼++;s.缺廣告++;const ad=adRun(s,B.波數,rng);if(s.預備金<=B.退場線_月)s.退場=s.幕;return ad}
+function runPlan(s,pace,did,rng,vis){
+  s.配速.push(pace);add(s,{體力:DATA.配速[pace].體力});const had=s.買賣+s.出租>0,dev=[];
+  for(const k of did){
+    if(k.startsWith('開發')){const t=k.slice(2),v=vis[dev.length],hit=DATA.時間表.客戶[v.k].時.includes(v.t),p=Math.min(.95,devP(s,t)*(hit?DATA.時間表.時段對:DATA.時間表.撲空)),ok=rng()<p,kin=rng()<ageOf(s).親友;cost(s,k);if(ok)s[t]++;if(kin)s[t]++;s.開發次++;if(hit)add(s,{信任:DATA.時間表.見面信任});else s.缺時間++;dev.push({t,p,ok,kin,k:v.k,hit})}
+    else cost(s,k)}
+  if(dev.length){const y=dev.some(d=>d.ok||d.kin);add(s,{熱忱:y?1:-1});if(!y)s.缺開發++}
+  /* 整幕都在休息，熱忱下降；感冒那一幕不算 */
+  const idle=!s.病假&&did.every(k=>k==='休息')?1:0;if(idle){s.空轉++;add(s,{熱忱:DATA.整幕休息.熱忱})}
+  const quiet=had&&!did.includes('回報進度');let taken='';
+  if(quiet){add(s,{信任:-1});const q=DATA.未回報.被接走機率;if(s.買賣+s.出租>0&&rng()<q[Math.min(s.未回報,q.length-1)]){taken=rng()<s.買賣/(s.買賣+s.出租)?'買賣':'出租';s[taken]--;s['合'+taken]=Math.min(s['合'+taken],s[taken]);s.被接走++;s.缺追蹤+=2;add(s,{熱忱:-1})}s.未回報++}else s.未回報=0;
+  /* 上次說要估貸款、要跟家人討論的買方，有機會回來二看 */
+  let again=0;for(let i=0;i<s.二看;i++)if(rng()<DATA.二看.回來機率+(did.includes('回報進度')?DATA.二看.有回報再加:0))again++;s.買方+=again;s.暖買方=again;s.二看=0;
+  const n=did.filter(k=>k==='打廣告').length,ad=n?adRun(s,n,rng):null;s.廣告次+=n;
+  return{dev,ad,quiet,taken,again,idle}}
+/* 成交：手上沒有這類物件時，賣的是同事的物件，業績再乘 1/2。業績拆半與否、出租下個月入帳、成交經驗提高之後的成功率、一成機率轉介紹 */
+function deal(s,t,rng,help){
+  const half=!!(help||s.陪跑||rng()<s['合'+t]/Math.max(1,s[t]));if(half&&s['合'+t])s['合'+t]--;
+  const mate=!s[t],share=(half?DATA.陪跑.分業績:1)*(mate?DATA.同事物件.分業績:1),X=DATA.成交經驗;s[t+'成交']++;s.業績+=share;if(!mate)s.自售++;s[t]=Math.max(0,s[t]-1);s['合'+t]=Math.min(s['合'+t],s[t]);
+  add(s,{熱忱:DATA.成交熱忱[t]});s.成交經驗=Math.min(X.上限,s.成交經驗+X[t]);
+  if(t==='出租')s.待入帳+=DATA.出租入帳_月*share;
+  let ref='';if(rng()<DATA.介紹機率){s.介紹++;ref=rng()<.5?'買賣':'買方';s[ref]++}
+  return{ref,half,mate,share}}
+/* 客人在等：這週帶 n 組，其餘被別的業務帶走 */
+function showing(s,n,rng,help){const out=[];help=!!(help||s.陪跑);let back=0;
+  for(let i=0;i<n;i++){const c=s.買方-back>0?'買方':'租客';if(!s[c])break;s[c]--;s.帶看數++;
+    const co=c==='買方'&&s.合買方>0;if(co)s.合買方--;const warm=c==='買方'&&s.暖買方>0;if(warm)s.暖買方--;
+    let[p,mis]=talk(s,prob(DATA.帶看[c],s,lift(s)+(help?DATA.協助[c]:0)+(warm?DATA.二看.成交加成:0)),help,rng);add(s,{體力:DATA.帶看.體力});
+    const ok=rng()<p,d=ok?deal(s,c==='買方'?'買賣':'出租',rng,help||co):{ref:''};
+    if(d.ref==='買方')back++;const L=DATA.理由[c],why=ok?null:Math.floor(rng()*L.length);if(why!=null&&L[why].回)s.二看++;
+    out.push({c,ok,p,mis,why,warm,...d})}
+  const lost=s.買方-back+s.租客;s.買方=back;s.租客=0;s.合買方=0;s.暖買方=0;s.流失+=lost;s.缺追蹤+=lost;if(lost)add(s,{熱忱:-1});return{out,lost,help}}
+function resolve(s,o,rng,help,test){
+  if((o.效果||{}).守規<0||(o.成功||{}).守規<0)s.缺守規+=2;
+  if(o.意外&&rng()<o.意外.機率){add(s,o.意外.效果);return{eff:o.意外.效果,text:o.意外.文,p:o.意外.機率,ok:false,hit:1}}
+  if(o.效果){add(s,o.效果);if(o.旗標)s[o.旗標]=1;return{eff:o.效果,text:o.結果文}}
+  help=!!(help||s.陪跑);const d=!!o.成交機率;
+  let p=prob(o.機率||o.成交機率,s,lift(s)+(help?DATA.協助[d?'成交':'事件']:0)),mis;if(d&&s.委託流失)p/=2;[p,mis]=talk(s,p,help,rng);
+  const ok=rng()<p,alt=ok&&o.另有&&rng()<o.另有.機率,eff={...(alt?o.另有.效果:ok?o.成功:o.失敗)};let ref='',half=false,mate=false,share=1;add(s,eff);
+  if(ok&&d)({ref,half,mate,share}=deal(s,'買賣',rng,help));else{eff.熱忱=ok?.5:-1;add(s,{熱忱:eff.熱忱})}
+  /* 一起處理成功的案子，之後成交要對半分 */
+  if(ok&&!d&&help&&!s.陪跑){half=true;if(eff.買方)s.合買方++;else{const k=eff.出租?'出租':'買賣';s['合'+k]=Math.min(s[k],s['合'+k]+1)}}
+  if(!ok&&test)s['缺'+test]++;
+  if(!ok&&o.失敗旗標)s[o.失敗旗標]=1;
+  return{eff,text:alt?o.另有.文:ok?o.成功文:o.失敗文,p,ok,deal:d,ref,half,mate,share,mis,help,lack:!ok&&test||''}}
+/* 請教學長姊：隨機增加專業或熱忱 */
+function ask(s,i,rng){s.問過.push(i);const k=rng()<.5?'專業':'熱忱';add(s,{[k]:1});return k}
+/* 依這一輪的不足排出進修課程，最多三門 */
+function courses(s){const c=Object.keys(DATA.進修).map(k=>[k,s['缺'+k]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);return c.length?c:['專業']}
+/* 每一幕結束才扣生活費；加上下個月會入帳的租賃獎金還是用完，就直接退場。最後一幕剛好歸零算撐到第 90 天 */
+const broke=(s,m)=>s.幕<DATA.每幕.幕數?m<1e-9:m<-1e-9;
+function endAct(s){if(s.後扣)s.預備金-=DATA.每幕.涵蓋月數;s.後扣=1;s.累=s.體力<.5?1:0;if(s.累)bottom(s);if(broke(s,s.預備金+s.待入帳)){s.退場=s.幕;s.用完=1}}
+const absent=s=>!s.退場&&!s.開發次&&!s.廣告次;
+function ending(s){
+  if(s.退場)return'退場';
+  if(absent(s))return'沒上場';
+  if(s.抗壓>=2&&s.追蹤>=3&&s.守規>=0&&s.體力>=1)return'業務';
+  if(s.抗壓<0&&s.專業>=4)return'內勤行銷';
+  return s.體力<.5?'衝刺':'師傅'}
+/* 綜合評分：每項先算 0–1 的完成度，再換成分數；每項至少兩成，走捷徑另外扣分 */
+const gradeOf=n=>DATA.評分.評語.find(x=>n>=x[0])[1];
+function score(s){const A=DATA.評分,F=A.開發業績算法,滿=A.滿分,x={客戶信任:(s.信任-s.流失*.5-s.被接走)/10,專業:s.專業/10,體力配速:.5+s.體力/20-s.見底累計/DATA.每幕.幕數,熱忱:s.熱忱/10,開發業績:(1-F.物件占比)*Math.min(1,(Math.min(s.帶看數,F.帶看上限)*F.帶看+s.業績*F.業績)/F.滿)+F.物件占比*Math.min(1,(s.買賣+s.出租+s.自售)/F.物件滿分間數)};
+  const 率=k=>.2+.8*Math.max(0,Math.min(1,x[k])),項={};for(const k in 滿)項[k]=Math.round(滿[k]*率(k));
+  const 扣=s.守規<0?Math.min(A.違規最多扣,-s.守規*A.違規扣分):0,總=Math.min(s.退場?A.退場最高:absent(s)?A.沒上場最高:100,Math.max(0,Object.values(項).reduce((a,b)=>a+b)-扣)),低=Object.keys(滿).reduce((a,k)=>率(k)<率(a)?k:a);
+  return{項,扣,總,低,滿分:率(低)>=1,評:A.評語.find(y=>總>=y[0])}}
+const will=s=>s.熱忱>=6.5?'高':s.熱忱>=3.5?'中':'低';
+function payday(s){const {現金:c,貸款:l}=DATA.領獎金_月,m=Math.max(0,s.預備金+s.待入帳),need=DATA.每幕.涵蓋月數*4+l;
+  const t=m>=l?'你剩下的生活費，兩種都等得到。':m>=c?`你剩下的生活費等得到現金買方，遇到貸款買方還差 ${+(l-m).toFixed(1)} 個月。`:'你剩下的生活費，兩種都等不到。';
+  return`出租的獎金，成交後下個月就能領到。買賣要等比較久：買方付現大約 ${c} 個月，要辦貸款大約 ${l} 個月。如果第 90 天才賣掉一間，${t}只靠買賣的話，入行前準備 ${need} 個月的生活費比較穩。`}
+/*END*/
+{
+const $=id=>document.getElementById(id),app=$('app'),hud=$('hud');
+const KEY='agent90-v8',blank=()=>({v:8,sex:null,help:0,visit:null,seen:0,hit:0,chat:null,view:'start',s:null,did:[],pace:1,n:0,res:null,plan:null,shown:null,back:''});
+const acts=['第 1 個月','第 2 個月','第 3 個月'];
+let G=blank(),age=1;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch{}};
+const events=()=>actEvents(G.s),ev=()=>{const e=events()[G.n];return caseOf(variant(G.s,e,G.alt||''),G.mix)};
+
+/* ---------- 場景 ---------- */
+const B='#2b2622',SK='#e8b98f',Y='#f9be00',GR='#dd8500',GT='#955800',PL='#6f8f4e',RD='#a8371f',WD='#7a4d2b',BL='#2e6f8e';
+const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const T=(x,y,t,z=15,f=B)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="700" fill="${f}">${t}</text>`;
+const L=(d,c,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+/* 對話框：x 是中心，tip 是尾巴方向 */
+const say=(x,y,t,tip=0)=>{const w=t.length*15+20;return R(x-w/2,y,w,28,'#fff',9)+`<path d="M${x+tip*w*.25-6} ${y+26}l${tip*8+6} 12 6-12z" fill="#fff"/>`+T(x,y+20,t)};
+/* 人物：腳在 y=238，o={c 衣服,h 髮色,tie 領帶,bow 領結,arm,mood,flip,sit,long 長髮} */
+function man(x,o={}){const c=o.c||'#fff',h=o.h||'#1d2420',m=o.mood||0,dy=o.sit?20:0;
+ const arm={case:L('M13 180L23 202',c,8)+R(15,202,24,18,WD,2)+L('M22 202v-5h10v5',WD,3),point:L('M12 180L36 168',c,8)+`<circle cx="39" cy="166" r="4.5" fill="${SK}"/>`,
+  phone:L('M13 184L24 172L14 158',c,8)+R(10,146,6,17,B,2),paper:L('M12 182L30 192',c,8)+`<path d="M26 172l20-3 3 26-20 3z" fill="#fff" stroke="#b9c4bb"/><path d="M31 178l12-2M32 184l12-2" stroke="#8a948d" stroke-width="2"/>`,
+  up:L('M13 180L28 154',c,8)+L('M-13 180L-28 154',c,8)+`<circle cx="29" cy="151" r="4.5" fill="${SK}"/><circle cx="-29" cy="151" r="4.5" fill="${SK}"/>`,
+  raise:L('M12 180L22 146',c,8)+`<circle cx="23" cy="142" r="4.5" fill="${SK}"/>`,shake:L('M12 184L30 194',c,8)+`<circle cx="32" cy="195" r="4.5" fill="${SK}"/>`,down:L('M14 182L17 206',c,8)}[o.arm||'down'];
+ return`<g transform="translate(${x} ${dy}) scale(${o.flip?-1:1} 1)">${o.sit?'':L('M-7 206v28M7 206v28',B,8)}<path d="M-16 210v-26q0-17 16-17t16 17v26z" fill="${c}"/><path d="M4 167q12 2 12 17v26H6z" fill="#000" opacity=".08"/>${o.tie?`<path d="M-2 169h5l2 22-5 7-4-7z" fill="${GR}"/>`:''}${o.bow?`<path d="M1 172l-9-5v10zM1 172l9-5v10z" fill="${GR}"/><circle cx="1" cy="172" r="2.5" fill="${Y}"/>`:''}${o.long?`<path d="M-15 150q0-17 15-17t15 17v18h-7v-14h-16v14h-7z" fill="${h}"/>`:''}<circle cy="153" r="13" fill="${SK}"/><path d="M-14 152q0-16 15-16 14 0 13 13-10-1-15-6-4 8-13 9z" fill="${h}"/><circle cx="4" cy="154" r="1.5" fill="${B}"/><circle cx="10" cy="154" r="1.5" fill="${B}"/>${L(m>0?'M3 159q4 4 8 0':m<0?'M3 162q4-4 8 0':'M4 160h6','#7a3b28',2)}${arm}</g>`}
+/* 主角：G.sex 0 女生、1 男生；只影響畫面。舊進度沒有這個欄位，維持男生 */
+const hair=()=>['#1d2420','#3d2a1e','#7a7d7c'][G.s?G.s.年齡:age],girl=()=>G.sex===0;
+const look=f=>f?{bow:1,long:1}:{tie:1};
+const me=(x,o={})=>man(x,{...look(girl()),h:hair(),mood:G.s&&G.s.體力<=2?-1:0,...o});
+const pal=(x,o={})=>man(x,{c:Y,h:'#4a2e1c',mood:1,long:1,...o});
+const mate=(x,o={})=>man(x,{c:'#b9cdd6',h:'#4a2e1c',tie:1,flip:1,mood:-1,...o});
+const boss=(x,o={})=>man(x,{c:BL,h:'#55585a',tie:1,...o});
+const skies=[['#fbe3a4','#fbf4e0','#ecca7c'],['#a9d3df','#f2f6f4','#ecca7c'],['#f0a35e','#f9dfae','#d79a4c'],['#17304a','#4b6a77','#4f4335']];
+/* 三個月：早晨、白天、傍晚；跑完看報告時是晚上 */
+const A=()=>!G.s?0:G.view==='report'&&!G.s.退場?3:Math.max(0,G.s.幕-1);
+function house(x,w,h,c,d,roof,lit){let o=`<path d="M${x} 236v-${h}h${w}v${h}z" fill="${c}"/><path d="M${x+w-12} 236v-${h}h12v${h}z" fill="${d}"/><path d="M${x-5} ${236-h}h${w+10}l-9-13h${-(w-8)}z" fill="${roof}"/>`;
+ for(let y=236-h+16;y<190;y+=36)for(let i=0;i<2;i++)o+=R(x+11+i*(w-34)/1.35,y,17,20,lit?'#ffd972':'#dcebe9');return o+R(x+w/2-15,200,22,36,'#5b4630')}
+function street(front,bare){const a=A(),[t,b,f]=skies[a],n=a===3;
+ return`<defs><linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${t}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>${R(-900,-300,2200,560,'url(#k)')}
+ <circle cx="${[70,200,335,320][a]}" cy="${[92,46,96,48][a]}" r="${n?16:23}" fill="${n?'#f3efd9':'#fff3c4'}"/>
+ <path d="M-900 190Q-420 120-250 168T20 150T230 158T480 138T760 160T1300 150V260H-900z" fill="${f}"/><path d="M-900 214Q-400 170-200 200T120 192T420 184T700 200T1300 190V260H-900z" fill="${n?'#372f27':'#cf9d4a'}"/>
+ ${[-560,-430,-300,-170,470,600,730,860].map((x,i)=>house(x,74,[88,122,70][i%3],['#efe3cc','#d9c5a5','#ead9b4'][i%3],['#d8c8a8','#bfa883','#d2bf97'][i%3],'#7a3b28',n)).join('')}
+ ${bare?'':house(-34,66,122,'#efe3cc','#d8c8a8','#7a3b28',n)+house(150,68,94,'#ead9b4','#d2bf97','#a8641c',n)+house(364,72,128,'#d9c5a5','#bfa883','#7a3b28',n)}
+ ${R(-900,234,2200,30,n?'#211d19':'#4a443d')}${L('M-900 249H1300','#f9be0099',2)}${front}`}
+/* 室內：牆、地板、窗（窗外跟著每一幕變天色） */
+const room=(wall,floor,front)=>R(-900,-300,2200,520,wall)+R(-900,214,2200,50,floor)+R(-900,210,2200,5,'#00000018')+front;
+const win=(x,y=70,w=66,h=64)=>{const[t,b]=skies[A()];return R(x-4,y-4,w+8,h+8,'#fff',3)+R(x,y,w,h,t)+R(x,y+h*.6,w,h*.4,b)+R(x+w/2-2,y,4,h,'#fff')};
+const desk=(x,w,c=WD)=>R(x,196,w,9,'#9a6a40',2)+R(x+6,205,w-12,34,c);
+const plant=x=>`<path d="M${x-10} 216h20l-4 22h-12z" fill="${RD}"/><path d="M${x} 216q-22-10-18-36 16 8 18 36 0-34 16-42 8 26-16 42z" fill="${PL}"/>`;
+const phone=(x,ring)=>`<path d="M${x-22} 196l6-20h32l6 20z" fill="${RD}"/><circle cx="${x}" cy="187" r="6" fill="#fff"/><path d="M${x-25} 176q0-13 25-13t25 13v4h-12v-6h-26v6h-12z" fill="#842a17"/>`+(ring?L(`M${x-34} 160l-9-7M${x} 152v-12M${x+34} 160l9-7`,Y,4):'');
+const sheet=(x,y,w=34,h=42)=>R(x,y,w,h,'#fff',2)+L(`M${x+6} ${y+10}h${w-12}M${x+6} ${y+18}h${w-12}M${x+6} ${y+26}h${w-18}`,'#a9b3ab',2.5);
+const board=(t,sub)=>R(120,52,160,92,WD,3)+R(126,58,148,80,'#fff')+T(200,92,t,21)+L('M146 108h108M146 122h70','#b9c4bb',4)+(sub||'');
+const seat=(x,c,h='#4a2e1c',long)=>`<path d="M${x-17} 260v-24q0-16 17-16t17 16v24z" fill="${c}"/><circle cx="${x}" cy="210" r="12" fill="${h}"/>${long?`<path d="M${x-12} 209h24v22q-12 5-24 0z" fill="${h}"/>`:''}`;
+const OF='#f8f0de',OFL='#b9a184',HM='#f3e6cf',HFL='#b98d5f';
+const mood=()=>G.view==='result'&&G.res.p!=null?(G.res.ok?1:-1):0;
+const art={
+ 9:()=>room(OF,OFL,win(30)+R(150,64,96,62,'#ead9b4',3)+T(198,102,'新人加油',17,GT)+plant(372)+me(92,{sit:1,mood:mood()})+desk(56,110)+R(96,172,34,24,B,3)+pal(262,{flip:1,arm:'point'})+say(300,98,'一起跑？',-1)),
+ 1:()=>street(R(214,132,190,104,'#efe3cc')+R(206,120,206,14,'#7a3b28')+R(300,160,46,76,'#5b4630',2)+`<circle cx="338" cy="200" r="3" fill="${Y}"/>`+R(228,152,46,36,'#dcebe9')+R(180,176,30,24,RD,3)+R(192,200,6,36,'#5b4630')+`<path d="M184 168h24v14h-24z" fill="#fff"/>`+L('M184 168l12 8 12-8','#8a948d',2)+me(120,{arm:'paper',mood:mood()||-1})+(mood()>0?man(322,{c:RD,h:'#c9ccc9',flip:1,mood:1}):''),1),
+ 13:()=>room(OF,OFL,board('委託書',R(236,112,30,16,Y,2))+boss(322,{flip:1,arm:'point',mood:1})+[40,100,240,350].map((x,i)=>seat(x,['#ead9b4',RD,'#d9c5a5',Y][i])).join('')+seat(168,'#fff',hair(),girl())),
+ 2:()=>room(OF,OFL,win(318)+R(106,96,132,86,B,6)+R(112,102,120,74,'#fff')+R(118,108,56,40,'#a9d3df')+`<path d="M128 144v-16l18-13 18 13v16z" fill="${GR}"/>`+T(204,132,'急售',20,RD)+R(118,154,70,7,'#b9c4bb')+R(196,152,30,16,Y,3)+desk(70,200)+R(164,182,16,14,B)+me(46,{mood:mood()})+(G.view==='result'&&G.res.hit?boss(300,{flip:1,arm:'paper',mood:-1})+say(300,96,'委託書呢？'):man(300,{c:'#ead9b4',h:'#4a2e1c',flip:1,arm:'point',mood:1})+say(306,96,'先貼啦！',-1))),
+ 10:()=>G.mix?room(OF,OFL,R(20,56,128,150,'#d6e6ea')+R(28,70,48,40,'#fff',2)+R(84,70,48,40,'#fff',2)+T(52,96,'售',18,RD)+T(108,96,'租',18,GT)+R(84,120,48,40,'#fff',2)+T(108,146,'三房',15)+R(160,70,62,168,'#5b4630',2)+R(166,76,50,156,'#cfe0e4')+man(206,{c:RD,h:'#4a2e1c',long:1,mood:mood()})+me(300,{flip:1,arm:'point',mood:mood()||1})+say(236,98,'那間還在嗎？',-1)+plant(372)):room(OF,OFL,win(24)+R(236,60,120,40,GR,4)+T(296,87,'值班中',20,B)+me(150,{arm:'phone',mood:mood()||1})+desk(110,190)+phone(236,1)+R(178,186,28,10,'#fff')+plant(360)),
+ 3:()=>room(OF,OFL,R(34,62,170,112,WD,3)+R(40,68,158,100,'#fff')+['#dd8500','#dd8500','#dd8500'].map((c,i)=>R(56+i*32,[118,98,80][i],22,[40,60,78][i],c)).join('')+T(178,146,'0',30,RD)+T(178,162,'來電',12)+T(98,186,'')+(G.alt==='旁觀'?pal(232,{flip:1,arm:'point'})+me(284,{flip:1,arm:'paper',mood:1})+mate(346)+say(336,98,'怎麼辦？'):G.alt==='幫忙'?me(236,{arm:'point',mood:mood()})+mate(330,{mood:mood()||-1})+say(322,98,'怎麼辦？'):me(236,{flip:1,arm:'point',mood:mood()||-1})+man(334,{c:RD,h:'#c9ccc9',flip:1,arm:'phone',mood:mood()||-1})+say(318,98,'有人要看嗎？'))),
+ 4:()=>G.mix===1?room('#eef0ea','#c9b79c',R(146,60,150,146,'#cfe3ea')+L('M146 60h150M196 60v146M246 60v146M146 132h150','#8a979c',5)+R(136,48,170,14,GR)+R(172,176,48,60,'#fff',4)+`<circle cx="196" cy="210" r="15" fill="#a9d3df" stroke="#8a979c" stroke-width="4"/>`+R(178,182,12,5,'#b9c4bb')+me(104,{mood:mood()})+man(346,{c:RD,flip:1,arm:'point',long:1,h:'#4a2e1c'})+say(326,92,'算增建嗎？')):G.mix===2?room(HM,HFL,win(40,58)+R(140,54,156,110,'#fff',3)+L('M150 64h136v90H150zM150 112h60M210 64v48M240 154v-34h46','#5b4630',4)+`<path d="M210 112v42" stroke="${RD}" stroke-width="4" stroke-dasharray="7 6"/>`+me(104,{mood:mood()})+man(346,{c:RD,flip:1,arm:'point',long:1,h:'#4a2e1c'})+say(326,92,'格局改過嗎？')):room('#e4eef0','#c9b79c',win(40,58)+R(150,186,150,10,'#fff')+R(154,196,142,42,'#a9b8bd')+R(196,176,60,10,'#8fa3a9',2)+L('M226 176v-24q0-12 14-12t14 10','#8a979c',7)+`<path d="M254 156q-7 11 0 15 7-4 0-15z" fill="#4b9cc0"/>`+L('M206 200v30M246 200v18h-22v14','#7a5a44',7)+me(104,{mood:mood()})+man(346,{c:RD,flip:1,arm:'point',long:1,h:'#4a2e1c'})+say(330,92,'換過嗎？')),
+ 14:()=>room(OF,OFL,board('議價演練')+boss(316,{flip:1,mood:-1})+say(330,96,'太便宜！')+me(98,{arm:'point',mood:mood()})+[30,150,210,270,378].map((x,i)=>seat(x,['#ead9b4',RD,Y,'#d9c5a5',GR][i])).join('')),
+ 11:()=>room(OF,OFL,win(24)+R(236,54,120,36,GR,4)+T(296,79,'值班中',19,B)+me(128,{arm:'phone',mood:mood()||-1})+desk(88,170)+phone(206,0)+`<path d="M276 196v-70h74v70z" fill="#5a5f66"/><circle cx="313" cy="160" r="17" fill="#8a948d"/>`+R(308,150,10,14,B)+T(313,142,'')+say(214,104,'最低多少？',-1)+desk(268,90,'#5b4630')),
+ 5:()=>room(HM,HFL,win(170,58,74)+R(306,70,56,44,WD,2)+R(311,75,46,34,'#a9d3df')+me(84,{arm:'paper',mood:mood()})+`<path d="M236 238v-38q0-10 10-10h92q10 0 10 10v38z" fill="${GR}"/>`+man(292,{c:'#d9c5a5',h:'#e2e4e2',flip:1,sit:1,mood:1})+R(130,204,84,7,WD,2)+L('M140 211v27M204 211v27',WD,6)+sheet(156,184,30,20)+say(268,102,'我回家簽',-.5)),
+ 6:()=>room(HM,HFL,R(134,48,116,116,'#fff',6)+R(134,48,116,30,RD,6)+L('M160 40v16M224 40v16',B,6)+T(192,132,'30',52)+T(192,154,'天後到期',14)+(G.alt==='旁觀'?pal(66,{sit:1})+desk(26,96)+sheet(82,172,28,24)+me(282,{flip:1,arm:'paper',mood:1})+mate(338)+say(326,98,'怎麼辦？'):G.alt==='幫忙'?me(66,{sit:1,mood:mood()})+desk(26,96)+sheet(82,172,28,24)+mate(320,{mood:mood()||-1})+say(316,98,'怎麼辦？'):me(66,{sit:1,mood:mood()||-1})+desk(26,96)+sheet(82,172,28,24)+man(330,{c:'#ead9b4',h:'#c9ccc9',flip:1,mood:mood()}))+plant(378)),
+ 12:()=>room(OF,OFL,win(24)+`<circle cx="306" cy="86" r="27" fill="#fff" stroke="${B}" stroke-width="5"/>`+L('M306 86v-16M306 86l12 6',B,4)+me(124,{sit:1,mood:mood()})+desk(70,220)+phone(236,0)+R(172,182,17,14,'#fff',3)+L('M176 174q-4-6 0-11M184 174q-4-6 0-11','#a9b3ab',2.5)+T(236,140,'…',30,'#8a948d')+plant(362)),
+ 7:()=>room(OF,OFL,win(167,50,66,56)+man(66,{c:RD,h:'#c9ccc9',sit:1,mood:mood()||-1})+me(200,{sit:1,mood:mood()})+man(334,{c:BL,flip:1,sit:1,mood:mood()||-1})+R(24,200,352,11,'#9a6a40',3)+R(44,211,312,28,WD)+sheet(184,184,32,18)+R(30,100,72,34,'#fff',9)+T(66,124,'800萬',18,RD)+R(298,100,72,34,'#fff',9)+T(334,124,'740萬',18,BL)),
+ 8:()=>room(OF,OFL,win(26)+me(96,{mood:mood()||-1})+boss(326,{flip:1,arm:'point'})+R(150,86,124,82,'#fff',3)+L('M150 88l62 46 62-46','#8a948d',3)+R(222,136,42,22,RD,3)+T(243,153,'申訴',15,'#fff')+desk(136,152)+sheet(166,180,40,16))};
+/* 開場介紹的四個畫面 */
+const wrap=(c,x,d)=>`<g class="${c}"${d!=null?` style="--d:${d}s"`:''}>${x}</g>`;
+const intro=[
+ ()=>street(R(210,96,210,140,'#fff')+R(202,84,230,34,GR)+T(300,108,'房屋仲介',19,B)+R(226,130,56,106,'#d6e6ea')+R(294,130,96,60,'#d6e6ea')+wrap('walk',wrap('bob',me(156,{arm:'case',mood:1}))),1),
+ ()=>room(OF,OFL,win(24)+R(122,56,120,78,WD,3)+R(127,61,110,68,'#fff')+T(182,86,'買賣　0',17)+T(182,114,'出租　0',17)+`<circle cx="312" cy="86" r="27" fill="#fff" stroke="${B}" stroke-width="5"/>`+L('M312 86V70',B,4)+`<g transform="translate(312 86)"><g class="spin">${L('M0 0L12 6',B,4)}</g></g>`+me(120,{sit:1})+desk(66,220)+phone(236,0)+wrap('pop',T(282,184,'…',30,'#8a948d'),1.4)+plant(366)),
+ ()=>{const m=G.s.起始預備金,n=Math.min(6,m);return room(HM,HFL,R(216,48,130,122,'#fff',6)+R(216,48,130,32,RD,6)+L('M246 40v16M316 40v16',B,6)+T(281,71,'第幾天',15,'#fff')+['1','30','60'].map((d,i)=>`<g class="day" style="--d:${i*.9}s">${T(281,140,d,52)}</g>`).join('')+wrap('pop',T(281,140,'90',52),2.7)+R(24,206,352,9,'#9a6a40',2)+R(40,215,320,24,WD)+R(58,116,104,90,'#fff',14)+R(66,106,88,14,'#cfc4b0',4)+R(64,122,92,78,'#f7efdc',10)+Array.from({length:n},(_,i)=>{const c=`<circle cx="${84+i%3*26}" cy="${184-(i/3|0)*27}" r="12" fill="${Y}" stroke="${GR}" stroke-width="3"/>`;return i>=n-3?wrap('gone',c,.7+(n-1-i)*.9):c}).join('')+T(110,96,'生活費',16))},
+ ()=>street([[186,'30',.3],[262,'60',.8],[346,'90',1.3]].map(([x,d,s])=>wrap('pop',L(`M${x} 236v-62`,'#5b4630',5)+R(x-28,136,56,42,d==='90'?Y:'#fff',4)+T(x,164,d+' 天',18,B),s)).join('')+me(84,{arm:'case',mood:1}),1)];
+let introT=0;
+const rest={
+ intro:()=>wrap('fade',intro[G.it||0]()),
+ street:()=>street(L('M286 236v-74','#5b4630',5)+R(250,118,74,48,Y,3)+T(287,151,'售',25,B)+(G.s&&G.s.陪跑?pal(64,{}):'')+(G.view==='start'&&G.sex==null?man(70,{...look(1),h:hair(),mood:1})+man(118,{...look(0),h:hair(),mood:1}):me(112,{arm:'case'}))),
+ done:()=>{const p=G.plan;if(p.idle)return room(OF,OFL,win(28)+R(120,60,96,60,'#fff',4)+T(168,84,'本月進度',14)+L('M134 102h68','#ead9b4',7)+me(96,{sit:1,mood:-1})+desk(56,110)+plant(372)+boss(292,{flip:1,arm:'point'})+say(286,98,'見了幾個客戶？'));const w=p.dev.some(d=>d.ok||d.kin)||p.ad&&p.ad.booked;return street(L('M300 236v-60','#5b4630',5)+R(256,104,90,72,'#fff',3)+T(301,132,w?'委託':'敬請',19,GT)+T(301,158,w?'銷售':'期待',19,GT)+(p.taken?man(214,{c:'#5a5f66',tie:1,arm:'case',mood:1})+say(214,98,'交給我'):'')+(G.s.陪跑?pal(76,{mood:1}):'')+me(130,{arm:w&&!p.taken?'up':'case',mood:w&&!p.taken?1:-1}))},
+ leads:()=>street(R(170,96,250,140,'#fff')+R(162,84,270,34,GR)+T(296,108,'房屋仲介',19,B)+R(182,130,60,106,'#d6e6ea')+R(256,130,120,60,'#d6e6ea')+me(212,{arm:'case'})+Array.from({length:Math.min(3,G.s.買方+G.s.租客)},(_,i)=>man(124-i*42,{c:[RD,BL,Y][i],h:['#4a2e1c','#1d2420','#c9ccc9'][i],long:i===0})).join('')+say(98,98,'可以看屋嗎？',.4),1),
+ shown:()=>{const r=G.shown,win1=r.out.some(o=>o.ok);
+  if(!r.out.length)return street(L('M286 236v-74','#5b4630',5)+R(250,118,74,48,Y,3)+T(287,151,'售',25,B)+me(60,{mood:-1})+man(206,{c:'#5a5f66',tie:1,arm:'case',mood:1})+man(166,{c:RD,long:1,h:'#4a2e1c',mood:1})+say(176,98,'這邊請'));
+  return room(HM,HFL,win(166,54,80,72)+R(20,120,54,118,'#5b4630',2)+R(26,126,42,112,'#8a6240')+plant(368)+(win1?me(168,{arm:'shake',mood:1})+man(234,{c:RD,flip:1,arm:'shake',long:1,h:'#4a2e1c',mood:1})+`<circle cx="201" cy="162" r="8" fill="none" stroke="${Y}" stroke-width="5"/>`+L('M201 170v18M201 182h7',Y,5):me(128,{arm:'point'})+man(284,{c:RD,flip:1,long:1,h:'#4a2e1c'})+say(290,98,(o=>DATA.理由[o.c][o.why].短)(r.out.find(o=>o.why!=null)))))},
+ distrust:()=>street(R(230,130,190,106,'#efe3cc')+R(222,118,206,14,'#7a3b28')+R(306,160,46,76,'#5b4630',2)+R(246,152,42,36,'#dcebe9')+me(120,{arm:'down',mood:-1})+man(236,{c:RD,h:'#c9ccc9',flip:1,arm:'paper',mood:-1})+say(236,98,'委託我收回'),1),
+ sick:()=>room(HM,HFL,win(40)+R(250,56,96,74,'#fff',5)+R(250,56,96,22,RD,5)+T(298,72,'請假',13,'#fff')+T(298,112,'2 週',26)+R(96,196,196,30,WD,4)+R(96,160,10,76,WD,3)+R(284,186,10,50,WD,3)+R(108,176,44,20,'#fff',8)+(girl()?`<path d="M120 172q0-16 17-16 14 0 14 12l-8 26h-27q-6-8 4-22z" fill="${hair()}"/>`:'')+`<circle cx="136" cy="174" r="14" fill="${SK}"/><path d="M122 172q0-14 15-14 13 0 12 12-13-4-27 2z" fill="${hair()}"/>`+L('M137 176h4M144 176h3',B,2)+L('M150 180l12-6',RD,3)+`<path d="M150 198q4-20 26-20h100q12 0 12 20z" fill="${GR}"/>`+say(170,122,'好好睡一覺',-.6)+R(326,196,44,42,WD,3)+R(340,180,14,16,'#fff',3)+plant(384)),
+ visit:()=>{const n=G.last||0,done=G.visit.filter(x=>x.t>=0).length,a=[-60,60,150,-90][n]*Math.PI/180;return room(OF,OFL,win(28)+R(120,56,130,84,'#fff',4)+T(185,78,'今天的行程',15)+DATA.時段.map((_,i)=>R(130,86+i*13,done>i?104:40,7,done>i?GR:'#ead9b4',2)).join('')+`<circle cx="312" cy="94" r="30" fill="#fff" stroke="${B}" stroke-width="5"/>`+L(`M312 94L${312+20*Math.sin(a)} ${94-20*Math.cos(a)}M312 94v-12`,B,4)+T(312,144,DATA.時段[n],15)+me(150,{sit:1})+desk(96,190)+sheet(196,176,30,20)+plant(372))},
+ night:()=>wrap('fade',room('#3a3844','#2a2420',R(26,58,74,72,'#fff',3)+R(30,62,66,64,'#17304a')+`<circle cx="78" cy="80" r="9" fill="#f3efd9"/>`+R(38,100,14,26,'#0f2033')+R(56,92,18,34,'#0f2033')+R(61,98,4,5,'#ffd972')+R(61,2,4,60,'#3a3844')+`<circle cx="336" cy="88" r="25" fill="#fff" stroke="${B}" stroke-width="5"/>`+L('M336 88l-9-9M336 88v-17',B,4)+`<path d="M182 128h36l92 74H90z" fill="#ffe9a3" opacity=".3"/>`+me(130,{sit:1,arm:'paper',mood:1})+pal(272,{flip:1,sit:1,mood:1})+desk(82,236)+L('M200 196v-60',B,4)+`<path d="M178 138q22-26 44 0z" fill="${GR}"/>`+R(186,190,28,6,B,3)+sheet(150,178,26,18)+sheet(224,178,26,18)+R(98,182,13,14,'#fff',3)+R(290,182,13,14,Y,3)+say(262,96,'這條要記住')+plant(376))),
+ chat:()=>room(OF,OFL,win(40)+R(150,60,110,56,'#fff',3)+T(205,84,'今日帶看',14)+L('M164 98h82','#b9c4bb',4)+plant(376)+me(120,{sit:1,mood:G.chat.a<0?0:1})+pal(284,{flip:1,sit:1})+R(156,204,92,7,WD,2)+L('M166 211v27M238 211v27',WD,6)+R(168,191,13,13,Y,2)+R(222,191,13,13,'#fff',2)+(G.chat.a<0?say(120,112,'想請教一下'):say(284,112,'我跟你說')),1),
+ report:()=>G.s.退場?street(L('M300 236v-60','#5b4630',5)+R(256,104,90,72,'#fff',3)+T(301,132,'穩定工作',17,GT)+T(301,158,'徵才中',17,GT)+me(150,{arm:'case',mood:0})+say(150,100,'先休息一下')):street(L('M226 236V92M356 236V92','#fff',6)+R(218,78,146,36,Y,4)+T(291,103,'第 90 天',21)+L('M226 190H356',RD,5)+(G.s.陪跑?pal(116,{arm:'up'}):'')+me(174,absent(G.s)?{arm:'down',mood:-1}:{arm:'up',mood:G.s.熱忱>=5?1:0}))};
+function scene(){const v=G.view;$('scene').className=v==='intro'?'big':'';const f=v==='event'||v==='result'?art[events()[G.n].id]:rest[v]||rest.street,e=v==='event'?ev():null,join=G.s&&G.s.幕&&(v==='event'&&(G.help||G.s.陪跑)&&!e.自力&&e.選項.some(o=>!o.效果)||v==='result'&&G.res.help)?pal(30,{}):v==='leads'&&G.help?pal(250,{}):v==='shown'&&G.shown.help&&G.shown.out.length?pal(96,{}):'';
+ $('scene').innerHTML=`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet">${G.hitT&&v!=='report'&&v!=='sick'?rest.distrust():f()+join}</svg>`}
+
+/* ---------- 音效與玩法介紹 ---------- */
+const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},kept=k=>{try{return localStorage.getItem(k)||''}catch{return''}};
+let mute=!!kept('agent90-mute'),ac=null,lastHit='';
+const sndIcon=()=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${mute?'<path d="M17 9.5l5 5M22 9.5l-5 5"/>':'<path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'}</svg>`;
+/* 泡泡聲：短短一聲往上滑的正弦波；down 是退回時往下滑 */
+function pop(down){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(down?760:340,t);o.frequency.exponentialRampToValueAtTime(down?300:980,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.13);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.14)}catch{}}
+const TOUR=[['.stats','體力、信任、專業、熱忱','這四項越高，做什麼都越容易成功。體力歸零的話，信任和熱忱也會跟著掉。'],
+ ['.top span:last-child','生活費',`每一幕結束會扣 ${DATA.每幕.涵蓋月數} 個月。用完了就得退場，另找工作。`],
+ ['.own','手上物件','你簽回來的買賣和出租委託。手上沒有物件，也可以先幫同事的物件打廣告。'],
+ ['.pace','跑多快','慢跑做的事少，體力會恢復。衝刺做得多，體力也掉得快。每一幕都可以換。'],
+ ['#a0','安排行程','下面這六件事，點一下就排進去，同一件可以排好幾次。右上角的小窗會告訴你排了幾件。想取消，看下一步。'],
+ ['.slots','怎麼取消行程','排好的事會出現在這裡。想取消哪一件，點那一格就好。最下面的「退回一步」會取消最後排的那一件。'],
+ ['#ok','就這樣安排','全部排滿之後按這裡，這個月就開始了。']];
+let ti=0;
+function place(){const d=$('tour');if(!d.open)return;const el=document.querySelector(TOUR[ti][0]);if(!el)return d.close();const b=el.getBoundingClientRect(),H=$('hole').style,T=$('tip').style;
+ H.left=Math.max(4,b.left-8)+'px';H.top=b.top-8+'px';H.width=Math.min(innerWidth-8,b.width+16)+'px';H.height=b.height+16+'px';
+ const low=b.top+b.height/2<innerHeight/2;T.top=low?'auto':'max(16px,env(safe-area-inset-top,0px))';T.bottom=low?'max(16px,env(safe-area-inset-bottom,0px))':'auto'}
+function tip(){const[sel,h,x]=TOUR[ti];document.querySelector(sel).scrollIntoView({block:'center',behavior:'instant'});$('tipN').textContent=`${ti+1}／${TOUR.length}`;$('tipT').textContent=h;$('tipP').textContent=x;$('tipOk').textContent=ti<TOUR.length-1?'下一個':'知道了，開始安排';$('tipX').hidden=ti===TOUR.length-1;place()}
+function tour(){ti=0;$('tour').showModal();tip();$('tipOk').focus()}
+$('tipOk').onclick=()=>{if(++ti<TOUR.length)tip();else $('tour').close()};$('tipX').onclick=()=>$('tour').close();
+$('tour').onclose=()=>{scrollTo(0,0);app.focus({preventScroll:true})};
+addEventListener('resize',place);addEventListener('scroll',place,{passive:true});
+$('askYes').onclick=()=>{$('askGuide').close();tour()};$('askNo').onclick=()=>$('askGuide').close();$('askGuide').onclose=()=>keep('agent90-guide','1');
+
+/* ---------- 畫面 ---------- */
+function drawHud(){const s=G.s;hud.hidden=!s||G.view==='intro';if(hud.hidden){hud.innerHTML='';return}const m=Math.max(0,s.預備金);
+ hud.innerHTML=`<div><div class="top"><span>${G.view==='report'?(s.退場?'第 '+s.退場+' 幕退場':'第 90 天'):!s.幕?'上班第一天':'第 '+s.幕+' 幕，'+acts[s.幕-1]}</span><span>生活費 ${+m.toFixed(2)} 個月${s.待入帳&&G.view!=='report'?`，下月 +${+s.待入帳.toFixed(2)}`:''}</span></div><div class="stats">${MAIN.map(k=>`<span>${k} ${Math.round(s[k])}<i><b style="width:${s[k]*10}%"></b></i></span>`).join('')}</div><div class="ownrow"><p class="own">手上物件：買賣 ${s.買賣}、出租 ${s.出租}${s.業績?` <span style="white-space:nowrap">業績 ${s.業績} 件</span>`:''}</p>${G.view==='report'?'':`<span class="tools"><button id="snd" type="button" aria-pressed="${!mute}" aria-label="音效">${sndIcon()}</button><button id="redo" type="button">重玩</button></span>`}</div></div>`;const b=$('redo');if(b){b.onclick=askRedo;$('snd').onclick=()=>{mute=!mute;keep('agent90-mute',mute?'1':'');$('snd').innerHTML=sndIcon();$('snd').setAttribute('aria-pressed',!mute);pop()}}}
+/* 中途重玩：先確認，預設停在「繼續玩」，按 Esc 或視窗外面也算繼續玩 */
+function askRedo(){const s=G.s,d=$('sure');$('sureText').textContent=`你已經玩到${s.幕?'第 '+s.幕+' 幕':'上班第一天'}。重新開始的話，目前的進度會清掉，沒辦法復原。`;d.showModal();$('stay').focus()}
+const NM={買賣:'買賣物件',出租:'出租物件',買方:'想看屋的客人',租客:'想租屋的客人',熱忱:'熱忱'};
+const chips=e=>{const h=[...MAIN,...CNT].filter(k=>e[k]).map(k=>`<span class="${e[k]>0?'p':'m'}">${NM[k]||k} ${(e[k]>0?'↑':'↓').repeat(Math.abs(e[k])>=2?2:1)}</span>`).join('');return h?`<div class="chips">${h}</div>`:''};
+/* 不顯示機率數字，只說感覺 */
+const feel=(k,x)=>DATA.感覺[k].find(a=>x>=a[0])[1],on=(id,f)=>$(id).onclick=f;
+/* 業績怎麼分的說明 */
+const cutText=o=>o.share<1?`${o.mate?'成交的是同事的物件':''}${o.half?(o.mate?'，又':'')+'有學長姊協助':''}，這件算你 ${o.share} 件業績`:'';
+const goto=v=>{G.view=v;if(v==='leads'||v==='event')G.help=0;if(v==='event'){const e=events()[G.n];G.alt=altOf(G.s,e);G.mix=drawCase(e,Math.random)}show(1)};
+/* 廣告評語：看最後一次投放（加碼就看加碼那次）的結果，不看加總 */
+function adNote(ad){const last=ad.last||ad;
+ if(last.booked)return ad.boosted||ad.wait>1?`<p class="note"><b>${ad.boosted?'加碼之後':`等了 ${ad.wait} 波廣告`}，${ad.booked>last.booked?'又':'終於'}有 ${last.booked} 組客人約好看屋！</b>${ad.booked>last.booked?'':'前面都沒人約，你差點想放棄。'}抓緊時間，馬上跟他確認看屋時間。</p>`:'';
+ if(!last.calls)return ad.empty>1?`<p class="note bad"><b>${ad.calls?'最近':'連續'} ${ad.empty} 波廣告都沒有人打來。</b>${ad.boosted?'生活費花了，電話還是沒響。':''}你一直看手機，覺得自己像在浪費人生。熱忱 ↓↓</p>`:'';
+ return ad.dry>1?`<p class="note"><b>${ad.booked?'最近':'連續'} ${ad.dry} 波廣告都沒有客戶約看屋。</b>有人打來問，問完就沒有下文。先別急著報價格，問清楚對方想找什麼房子，再給兩個看屋時間讓他選。信任越高，也越容易約成。${ad.drop?'<br>中間還有幾波完全沒人打來，你覺得自己像在浪費人生。熱忱 ↓↓':''}</p>`:''}
+/* 呼叫學長姊的開關；全程陪跑時只顯示說明 */
+const helpBox=()=>G.s.陪跑?'<p class="note">學長姊會陪你一起處理。成功率提高，業績對半分。</p>':`<button id="help" class="help" aria-pressed="${!!G.help}"><b>${G.help?'學長姊來了':'呼叫學長姊協助'}</b><small>成功率提高，也比較不會溝通不良。這一件業績對半分</small></button>`;
+const helpOn=()=>{if($('help'))on('help',()=>{G.help=G.help?0:1;show(0,'help')})};
+const mis=m=>m?`<p class="note bad"><b>溝通不良：</b>${m}成功率因此打了折。剛入行常有，會越來越少。</p>`:'';
+/* 有客人在等就先處理，再回到原本的下一步 */
+function go(next){G.back=next;if(G.s.買方+G.s.租客>0)return goto('leads');
+ if(next==='event')return goto('event');
+ if(G.n<events().length-1){G.n++;return goto('event')}
+ if(!G.s.幕)return nextAct();
+ endAct(G.s);if(G.s.退場||G.s.幕>=DATA.每幕.幕數)return goto('report');
+ const left=DATA.請教.map((_,i)=>i).filter(i=>!G.s.問過.includes(i)&&!DATA.請教[i].第一幕);for(let i=left.length;i>1;){const j=Math.random()*i--|0;[left[i],left[j]]=[left[j],left[i]]}
+ G.chat={q:left.slice(0,3),a:-1};goto('chat')}
+function nextAct(){startAct(G.s);G.did=[];G.pace=1;G.visit=null;goto(G.s.病假?'sick':'plan')}
+function run(){G.plan=runPlan(G.s,G.pace,G.did,Math.random,G.visit||[]);G.n=0;goto('done')}
+function preview(){const s={...G.s};add(s,{體力:DATA.配速[G.pace].體力});for(const k of G.did)cost(s,k);return s}
+const refText=r=>r?`<p class="note">客人很滿意，介紹了${r==='買賣'?'一位想賣房子的朋友，手上多了一間買賣物件':'一位想買房子的朋友，正在等你約看'}。</p>`:'';
+/* 複製結果：報告底下和評分視窗共用 */
+const resultText=()=>{const s=G.s;return`我玩了「房仲新手的前 90 天」，結果是：${DATA.結局[ending(s)].名稱}，綜合評分 ${score(s).評[1]}。買賣成交 ${s.買賣成交} 件、出租成交 ${s.出租成交} 件，熱忱：${will(s)}。接下來想進修：${courses(s).map(k=>DATA.進修[k].課名).join('、')}。`};
+const copyTo=b=>async()=>{const t=resultText();let ok=1;try{await navigator.clipboard.writeText(t)}catch{ok=0}b.textContent=ok?'已複製':t};
+const badge=(s,sc)=>s.退場?'生活費撐不住了':absent(s)?'還沒上場':sc.評[2],remark=(s,sc)=>s.退場?'其他地方做得再好，生活費撐不住，就等不到獎金。':absent(s)?'體力留住了，但客戶還不認識你。':sc.評[3];
+/* 玩完先跳出綜合評分；關掉（或按「看詳細內容」）才看後面的完整報告 */
+function summary(){const s=G.s,sc=score(s),d=$('sum');d.innerHTML=`<h2 id="sumT">你的綜合評分</h2><p class="grade">${sc.評[1]}</p><p><span class="tag">${badge(s,sc)}</span></p><p class="kind">${DATA.結局[ending(s)].名稱}</p><p>${remark(s,sc)}</p><div class="acts"><button id="sMore" class="go" type="button">看詳細內容</button><button id="sCopy" type="button">複製我的結果</button><button id="sAgain" type="button">換個方式再玩</button></div>`;
+ on('sMore',()=>d.close());on('sCopy',copyTo($('sCopy')));on('sAgain',()=>{G=blank();d.close();show(1)});d.onclose=()=>{if(G.view!=='report')return;G.sumSeen=1;save();scrollTo(0,0);app.focus({preventScroll:true})};if(!d.open)d.showModal();$('sMore').focus()}
+const views={
+start(){app.innerHTML=`<h1>房仲新手的前 90 天</h1><p>先玩一場10分鐘的小遊戲，快速獲得體驗~</p><h2>你的性別是？</h2><div class="sex">${['女生','男生'].map((n,i)=>`<button id="x${i}" aria-pressed="${G.sex===i}">${n}</button>`).join('')}</div><p class="soft">畫面裡的主角會跟著變，成功率都一樣。</p><h2>你的年齡是？</h2><div class="list">${DATA.年齡.map((a,i)=>`<button id="g${i}" ${G.sex==null?'disabled':''}>${a.名稱}</button>`).join('')}</div>
+ <p class="soft">這是情境體驗，不是徵才，也不是心理測驗。地點、金額與人物都已更動。</p>`;
+ [0,1].forEach(i=>on('x'+i,()=>{G.sex=i;show(0,'x'+i)}));
+ DATA.年齡.forEach((_,i)=>on('g'+i,()=>{G.age=age=i;goto('money')}))},
+money(){app.innerHTML=`<h2>你準備了幾個月的生活費？</h2><div class="list">${DATA.預備金選項_月.map(m=>`<button id="m${m}">${m} 個月<small>${{1:'只夠撐第一個月',3:'剛好撐過這 90 天',6:'90 天後還有一點餘裕'}[m]}</small></button>`).join('')}</div><button id="prev" style="text-align:center">回上一步</button>`;
+ DATA.預備金選項_月.forEach(m=>on('m'+m,()=>{G.s=fresh(G.age,m);G.n=0;G.it=0;goto('intro')}));on('prev',()=>goto('start'))},
+intro(){const Q=DATA.開場介紹,last=Q.length-1,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,end=()=>goto('event');
+ app.innerHTML=`<div class="intro"><button id="skip">跳過</button><div class="bars4" aria-hidden="true">${Q.map(()=>'<i></i>').join('')}</div><h2 aria-live="polite"></h2><button id="next" class="go"></button></div>`;
+ const draw=()=>{const i=G.it;clearTimeout(introT);app.querySelector('h2').textContent=Q[i].文字.replace('{月}',G.s.起始預備金);
+  app.querySelectorAll('.bars4 i').forEach((b,j)=>{b.className=j<=i?'on'+(j===i&&i<last&&auto?' now':''):'';b.style.setProperty('--t',Q[j].秒+'s')});
+  $('next').textContent=i<last?'下一個':'開始第一天';if(i===last){if(document.activeElement===$('skip'))$('next').focus();$('skip').hidden=true}
+  /* 分頁在背景時先等著，回來再繼續 */
+  if(auto&&i<last){const t=()=>document.hidden?introT=setTimeout(t,600):step();introT=setTimeout(t,Q[i].秒*1000)}};
+ const step=()=>{if(G.view!=='intro')return;if(G.it>=last)return end();G.it++;scene();draw();save()};
+ on('skip',end);on('next',step);draw()},
+sick(){app.innerHTML=`<h2>你感冒了，醫生要你休息兩週</h2><p>體力一直見底，身體先喊停。這兩週電話都轉給同事接，你躺在床上，才發現自己很久沒有睡飽。</p><p class="note">體力恢復一些，但這個月只剩兩週可以跑，也會錯過一個案子。</p><button id="next" class="go">病好了，回去上班</button>`;on('next',()=>goto('plan'))},
+visit(){const v=G.visit,C=DATA.時間表.客戶,dev=G.did.filter(k=>k.startsWith('開發'));
+ app.innerHTML=`<h2>${dev.length>1?`你要去找 ${dev.length} 位，幾點去？`:'你要幾點去找他？'}</h2><p>時間選對，見得到人，信任和成功率都會提高。撲空的話，就很難談下去。</p>
+ ${v.map((x,i)=>`<div class="note"><h3>${C[x.k].誰}</h3><p>${C[x.k].作息}。<span class="soft">${dev[i]}</span></p><div class="when">${DATA.時段.map((n,t)=>`<button id="w${i}${t}" aria-pressed="${x.t===t}">${n}</button>`).join('')}</div></div>`).join('')}
+ <button id="ok" class="go" ${v.some(x=>x.t<0)?'disabled':''}>出發</button>`;
+ v.forEach((x,i)=>DATA.時段.forEach((_,t)=>on(`w${i}${t}`,()=>{x.t=t;G.last=t;pop();show(0,`w${i}${t}`)})));on('ok',run)},
+plan(){const s=G.s,pts=points(s,G.pace),left=pts-G.did.length,p=preview();
+ const cut=s.病假?'':[s.累&&'上一幕體力見底，還沒恢復',s.談話&&'店長找你談話，要你先把客戶顧好'].filter(Boolean).join('，');
+ const Q=DATA.請教.find(x=>x.第一幕),hi=s.幕<2?`你問學長姊：「${Q.問}」<br>學長姊說：「${Q.答}」`:s.陪跑?['學長姊幫你帶了杯飲料，聽你把上個月的事講完。','學長姊傳訊息來：「最後一個月，我們一起把它走完。」'][s.幕-2]:s.帶看數?'有位看過房子的客人傳訊息給你：「謝謝你說明得很清楚。」':s.信任>=5?'屋主在路上遇到你，主動跟你打了招呼。':'店長經過你的位子，說：「有在動就會有機會。」';
+ app.innerHTML=`<h2>這個月，你要跑多快？</h2><button id="jump" type="button" class="${left?'':'full'}${lastHit?' bump':''}" aria-live="polite">${left?'已安排':'排好了'} <b>${G.did.length}</b>／${pts}</button>${hi?`<p>${hi}</p>`:''}${s.謝禮?`<p class="note">上次你幫了新同事，這次介紹了一位想賣房子的屋主給你。手上多了 ${s.謝禮} 間買賣物件。</p>`:''}${s.入帳?`<p class="note">上個月的租賃獎金入帳，生活費多了 ${+s.入帳.toFixed(2)} 個月。</p>`:''}${broke(s,s.預備金+s.待入帳-DATA.每幕.涵蓋月數)?`<p class="note bad"><b>生活費撐不過這個月了。</b>除非租賃獎金接得上，這一幕結束你就得退場，另找工作。</p>`:''}${cut?`<p class="note">${cut}。這一幕少做 ${s.累+(s.談話?DATA.失信.少做:0)} 件事。</p>`:''}
+ <p class="soft">業務工作像長跑比賽，體力和速度要一起分配。</p>
+ <div class="pace">${DATA.配速.map((q,i)=>`<button id="q${i}" aria-pressed="${G.pace===i}"><b>${q.名稱}</b><small>${points(s,i)} 件事<br>體力 ${q.體力>0?'↑':q.體力<-1?'↓↓':'↓'}</small></button>`).join('')}</div>
+ <div class="head"><h3>安排 ${pts} 件事，可以重複</h3><button id="guide" type="button">玩法介紹</button></div>
+ <div class="slots" style="grid-template-columns:repeat(${Math.min(3,pts)},minmax(0,1fr))">${Array.from({length:pts},(_,i)=>G.did[i]?`<button id="s${i}" class="on" type="button" aria-label="取消${G.did[i]}">${G.did[i]}<i aria-hidden="true">×</i></button>`:'<span>空</span>').join('')}</div>
+ ${G.did.length?'<p class="soft">排錯了？點上面排好的那一格，就會取消。</p>':''}<p class="soft">照這樣安排，體力大約剩 ${Math.round(p.體力)}。你現在${feel('狀態',MAIN.reduce((a,k)=>a+p[k],0)/4)}。</p>
+ <div class="list">${Object.entries(DATA.行動).map(([k,v],i)=>`<button id="a${i}" class="${G.did.includes(k)?'sel':''}" ${left?'':'disabled'}>${G.did.includes(k)?`<span class="cnt">×${G.did.filter(x=>x===k).length}</span>`:''}<b>${k}</b>：${v.說明}<small>${k.startsWith('開發')?`${feel('把握',devP(p,k.slice(2)))}，體力 ↓${k==='開發出租'?`。租成下個月領獎金，約 ${DATA.出租入帳_月*(s.陪跑?DATA.陪跑.分業績:1)} 個月生活費`:'。賣掉要等 2 到 4 個月'}`:k==='打廣告'?`專業越好，廣告越有人看${s.買賣+s.出租?'':'。手上沒有物件，先幫同事的物件打：客人少一半，成交業績也只算一半'}`:k==='休息'?(G.did.includes('休息')?'體力 ↑↑，熱忱不會再增加':'體力 ↑↑，熱忱 ↑'):k==='演練應對'?'溝通不良變少，成功率小幅提高，專業 ↑':'信任 ↑，看過的買方也比較會回來'}</small></button>`).join('')}</div>
+ <div class="two"><button id="undo" ${G.did.length?'':'disabled'} style="text-align:center">退回一步</button><button id="ok" class="go" ${left?'disabled':''}>就這樣安排</button></div>`;
+ DATA.配速.forEach((_,i)=>on('q'+i,()=>{G.pace=i;G.did=G.did.slice(0,points(s,i));pop();show(0,'q'+i)}));
+ Object.keys(DATA.行動).forEach((k,i)=>on('a'+i,()=>{G.did.push(k);pop();lastHit='a'+i;show(0,'a'+i)}));
+ if(lastHit){$(lastHit).classList.add('hit');lastHit=''}
+ on('guide',tour);on('jump',()=>document.querySelector(left?'.slots':'#ok').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}));
+ G.did.forEach((_,i)=>on('s'+i,()=>{G.did.splice(i,1);pop(1);show(0,'s'+Math.max(0,i-1))}));
+ on('undo',()=>{G.did.pop();pop(1);show(0,'undo')});
+ on('ok',()=>{const n=G.did.filter(k=>k.startsWith('開發')).length;G.last=0;G.visit=targets(n,Math.random).map(k=>({k,t:-1}));n?goto('visit'):run()})},
+done(){const{dev,ad,quiet,taken,again,idle}=G.plan,ok=dev.filter(d=>d.ok).length,kin=dev.filter(d=>d.kin).length;
+ app.innerHTML=`<h2>${G.hitT&&G.s.收回買賣+G.s.收回出租?'屋主把委託收回去了':ok+kin?`這個月，簽回 ${ok+kin} 件委託`:dev.length?'跑了一輪，還沒有人點頭':idle?'店長問：「這個月，你見了幾個客戶？」':'這個月過去了'}</h2>
+ ${idle?'<p>你想了一下，答不出來。</p><p class="note">休息夠了，卻一直沒有進度，心裡反而開始慌。熱忱 ↓↓</p>':''} ${taken?`<p class="note bad"><b>一間${taken}物件被同業接走了。</b>屋主說：「你們都沒消息，別家每週都會打來。」信任 ↓、熱忱 ↓</p>`:''}
+ ${dev.length?`<ul class="log">${dev.map(d=>`<li class="${d.ok?'y':''}"><b>${DATA.時間表.客戶[d.k].誰}</b>（${d.t}）：${d.hit?(d.ok?'剛好有空，簽到委託':'見到面了，還沒有談成'):(d.ok?'第一次撲空，再跑一趟才簽到委託':'撲空，只留了名片')}。${d.hit?'':`原來他${DATA.時間表.客戶[d.k].時.map(x=>DATA.時段[x]).join('或')}才有空`+'。'}${d.kin?`<br><b>親友介紹了一間${d.t}物件給你</b>`:''}</li>`).join('')}</ul><p class="soft">體力、信任、專業、熱忱越高，開發越容易成功。</p>`:''}
+ ${ad?`<h3>廣告帶來的客人</h3>${ad.mate?'<p class="soft">這次打的是同事的物件，已經先跟同事說好。同事自己也在打，所以客人比較少。</p>':''}<div class="fun">${[['有興趣',ad.reach],['打電話來',ad.calls],['約好看屋',ad.booked]].map(([n,v])=>`<div><span>${n}</span><i><b style="width:${v/ad.reach*100}%"></b></i><strong>${v} 組</strong></div>`).join('')}</div>`:''}
+ ${ad?adNote(ad):''}
+ ${canBoost(G.s,ad)?`<div class="note"><h3>電話沒響，要拿生活費加碼嗎？</h3><p>再花 ${DATA.加碼.花費_月} 個月生活費，多打 ${DATA.加碼.波數} 波廣告。加碼後剩 ${+(G.s.預備金-DATA.加碼.花費_月).toFixed(2)} 個月。${G.s.預備金-DATA.加碼.花費_月<=DATA.加碼.退場線_月?`<b class="warn">只剩 ${DATA.加碼.退場線_月} 個月以下，你就得退場，另找工作。</b>`:''}</p><button id="boost" style="margin-top:10px;width:100%">拿生活費加碼</button></div>`:''}
+ ${again?`<p class="note">${again} 組看過房子的買方打來，想約第二次看屋。</p>`:''}${!taken&&quiet?'<p class="note">你沒有回報進度，屋主開始擔心了。信任 ↓。再不聯絡，案件可能會被同業接走。</p>':''}<button id="next" class="go">${canBoost(G.s,ad)?'不加碼，繼續':'繼續'}</button>`;
+ if($('boost'))on('boost',()=>{const b=boost(G.s,Math.random),a=G.plan.ad;G.plan.ad={...b,boosted:1,last:{calls:b.calls,booked:b.booked},reach:a.reach+b.reach,calls:a.calls+b.calls,booked:a.booked+b.booked};goto(G.s.退場?'report':'done')});
+ on('next',()=>go('event'))},
+leads(){const s=G.s,n=s.買方+s.租客,who=[s.買方&&`買方 ${s.買方} 組`,s.租客&&`租客 ${s.租客} 組`].filter(Boolean).join('、');
+ app.innerHTML=`<h2>有客人想看房子</h2><p>${who}。抓緊時間，現在就跟他確認看屋時間。慢一步，他可能就跟別的業務去看了。${s.暖買方?`其中 ${s.暖買方} 組是回來看第二次的，成交機會比較高。`:''}</p>${helpBox()}
+ <div class="list"><button id="l1">${n>1?'馬上打電話，全部確認看屋時間':'馬上打電話，確認看屋時間'}<small>體力 ${n>1?'↓↓':'↓'}</small></button>${n>1?'<button id="l2">先確認 1 組，其他晚點再打<small>體力 ↓</small></button>':''}<button id="l3">最近太忙，晚點再聯絡</button></div>`;
+ const run=k=>{G.shown=showing(s,k,Math.random,G.help);goto('shown')};helpOn();on('l1',()=>run(n));if(n>1)on('l2',()=>run(1));on('l3',()=>run(0))},
+shown(){const{out,lost}=G.shown,sale=out.filter(o=>o.ok&&o.c==='買方').length,rent=out.filter(o=>o.ok&&o.c==='租客').length;
+ app.innerHTML=`<h2>${sale?'買方出價，成交了！':rent?'租客當場決定，租掉了！':out.length?'帶看完，客人還沒決定':'客人被別的業務帶走了'}</h2>
+ ${out.length?`<ul class="log">${out.map(o=>`<li class="${o.ok?'y':''}">${o.c}：${o.ok?(o.c==='租客'?'簽約，獎金下個月入帳':'成交，獎金要等 2 到 4 個月')+(o.share<1?'。'+cutText(o):''):'「'+DATA.理由[o.c][o.why].說+'」'}${o.why!=null?`<br><small><b>怎麼接：</b>${DATA.理由[o.c][o.why].接}${DATA.理由[o.c][o.why].回&&o.c==='買方'?'他有機會回來二看，記得回報。':''}</small>`:''}${o.mis?`<br><small>溝通不良：${o.mis}</small>`:''}</li>`).join('')}</ul>`:''}
+ ${sale?'<p>賣掉一間，你更清楚怎麼把案子談成了。之後的成功率提高，熱忱 ↑↑</p>':rent?'<p>租掉一間，你多了一點把握。之後的成功率小幅提高，熱忱 ↑</p>':''}${out.map(o=>refText(o.ref)).join('')}${lost?`<p class="note">${lost} 組客人等不到你確認時間，跟別的業務去看房子了。熱忱 ↓</p>`:''}
+ ${!sale&&!rent&&out.length?'<p class="soft">看了沒買很正常。把他在意的事記下來，下次才有得聊。</p>':''}<button id="next" class="go">繼續</button>`;
+ on('next',()=>go(G.back))},
+event(){const e=ev();app.innerHTML=`<h2>${e.名稱}</h2><p>${e.情境}</p>${G.s.幕&&!e.自力&&e.選項.some(o=>!o.效果)?helpBox():''}<div class="list">${e.選項.map((o,i)=>`<button id="o${i}">${o.文字}</button>`).join('')}</div>`;
+ e.選項.forEach((o,i)=>on('o'+i,()=>{const r=resolve(G.s,o,Math.random,G.help,e.考驗);G.s.log.push({n:e.名稱,c:o.文字,t:r.text});G.res={...r,c:o.文字,night:!!nightOf(G.s,e,G.help)};goto('result')}));helpOn()},
+result(){const e=ev(),r=G.res;
+ app.innerHTML=`<p class="soft">你選了：${r.c}</p><h2>${r.text}</h2>${chips(r.eff)}${mis(r.mis)}${r.deal&&r.ok?'<p>賣掉一間，你更清楚怎麼把案子談成了。之後的成功率提高，熱忱 ↑↑</p>':''}${r.half&&!r.deal?'<p class="soft">這件是和學長姊一起處理的，之後成交業績對半分。</p>':r.deal&&r.ok&&r.share<1?`<p class="soft">${cutText(r)}。</p>`:''}${refText(r.ref)}${r.eff.人情?'<p class="note">新同事記住你的幫忙。下一幕，會介紹一位想賣房子的屋主給你。</p>':''}${r.lack?`<p class="note">你發現自己這部分還不夠，記進進修清單：<b>${DATA.進修[r.lack].課名}</b></p>`:''}
+ <div class="note"><h3>現場怎麼做</h3><p>${e.現場}</p></div><button id="next" class="go">${!G.s.幕?'開始第一幕':G.n===events().length-1&&G.s.幕===DATA.每幕.幕數&&!G.s.買方&&!G.s.租客?'看第 90 天的報告':'繼續'}</button>`;
+ on('next',()=>{if(!r.night)return go('after');add(G.s,e.挑燈.效果);goto('night')})},
+night(){const x=events()[G.n].挑燈;app.innerHTML=`<h2>${x.名稱}</h2><p>${x.情境}</p>${chips(x.效果)}<button id="next" class="go">明天見</button>`;on('next',()=>go('after'))},
+chat(){const c=G.chat;
+ if(c.a<0){app.innerHTML=`<h2>收工前，跟學長姊聊聊</h2><p>大家都走得差不多了，學長姊還在整理資料。你想問什麼？</p><div class="list">${c.q.map((i,j)=>`<button id="c${j}">${DATA.請教[i].問}</button>`).join('')}</div>`;
+  c.q.forEach((i,j)=>on('c'+j,()=>{c.a=i;c.k=ask(G.s,i,Math.random);show(1)}));return}
+ const q=DATA.請教[c.a];app.innerHTML=`<p class="soft">你問：${q.問}</p><h2>「${q.答}」</h2><p class="note">${c.k==='專業'?'你把這句話記進筆記本。專業 ↑':'你突然覺得，明天還可以再跑一天。熱忱 ↑'}</p><button id="next" class="go">進入下一幕</button>`;on('next',nextAct)},
+report(){const s=G.s,k=DATA.結局[ending(s)],m=s.預備金<0?'用完':s.預備金<.3?'剛好':'足夠',sold=s.買賣成交,rent=s.出租成交,w=will(s),sc=score(s);
+ app.innerHTML=`<p class="soft">你的適性報告</p><h1>${k.名稱}</h1><p>${s.用完?k.用完文字:k.文字}</p>
+ <h2>綜合評分</h2><p class="score"><strong>${sc.評[1]}</strong><b>${badge(s,sc)}</b></p><p>${remark(s,sc)}</p>
+ <div class="fun bars">${Object.entries(sc.項).map(([n,v])=>`<div><span>${n}</span><i><b style="width:${v/DATA.評分.滿分[n]*100}%"></b></i></div>`).join('')}</div>
+ <p class="soft">${sc.扣?`走捷徑會拉低等級。`:''}${s.退場?`提早退場，等級最高 ${gradeOf(DATA.評分.退場最高)}。`:absent(s)?`沒有開發也沒有打廣告，等級最高 ${gradeOf(DATA.評分.沒上場最高)}。`:''}這是你這一輪的表現，不是你適不適合這一行的等級。</p>
+ <p class="soft">等級由高到低：${DATA.評分.評語.map(x=>x[1]).join('、')}</p>
+ ${s.用完?'<p class="note"><b>下一輪先顧生活費：</b>多準備幾個月再開始，或早一點開發出租，租賃獎金比較快入帳。</p>':s.退場?'<p class="note"><b>下一輪先顧生活費：</b>廣告沒人來電時，先改照片、標題和價格，不要急著加錢。</p>':absent(s)?'<p class="note"><b>下一輪先走出去：</b>每一幕至少安排一次開發或廣告，累了再休息一次就夠。</p>':!sc.滿分?`<p class="note"><b>下一輪先補「${sc.低}」：</b>${DATA.評分.建議[sc.低]}</p>`:''}
+ <h2>你留下了什麼</h2><div class="got">${[['買賣成交',sold,'件'],['出租成交',rent,'件'],['我的業績',s.業績,'件'],['帶看客人',s.帶看數,'組'],['手上物件',s.買賣+s.出租,'間'],['還在考慮的買方',s.二看,'組'],['客人被帶走',s.流失,'組'],['案件被同業接走',s.被接走,'件']].map(([n,v,u])=>`<div><strong>${v}</strong> ${u}<span>${n}</span></div>`).join('')}</div>
+ ${s.開發次||!s.廣告次?'':'<div class="note"><h3>你這一輪沒有開發</h3><p>你靠的是廣告、帶看和同事的案源。下一個 90 天，你的物件從哪裡來？</p></div>'}<div class="note"><h3>${sold?'你賣掉了房子':rent?'你租掉了房子':'這一輪沒有成交'}</h3><p>${sold+rent?(s.業績<sold+rent?`一共成交 ${sold+rent} 件，和學長姊、同事合作的要分業績，算你 ${s.業績} 件。換到的是，你看過完整的流程。`:'都是你自己談成的，業績全部算你的。'):absent(s)?'沒有開發，也沒有打廣告，客人很難找到你。':'這不代表你做錯了。在這個遊戲的設定裡，自己穩穩做的人，大約四局才賣掉一間。你累積的東西還在。'}</p></div>
+ <div class="note"><h3>熱忱：${DATA.起始.熱忱} → ${Math.round(s.熱忱)}</h3><p>${s.退場?'你停在第 '+s.退場+' 幕。先把生活穩住，再決定要不要回來。':absent(s)?'這一輪你還沒真的跑過，這個分數先參考就好。':DATA.熱忱評語[w]}</p></div>
+ <div class="note"><h3>你的配速</h3><p>${absent(s)?'三個月都還沒起跑':s.配速.map(i=>DATA.配速[i].名稱).join(' → ')}</p>${s.生病?'<p>你中途累到感冒，休息了兩週。</p>':''}<p>業務工作像長跑比賽。跑得快不難，難的是第 90 天還有力氣再跑下一個 90 天。</p></div>
+ <div class="note"><h3>生活費：從 ${s.起始預備金} 個月開始</h3><p>${s.加碼?`你拿了 ${s.加碼*DATA.加碼.花費_月} 個月的生活費加碼廣告。`:''}${s.用完?`第 ${s.退場} 幕結束就用完了。`:s.退場?`剩下 ${+s.預備金.toFixed(2)} 個月，不夠等到買賣的獎金。`:DATA.預備金評語[m]}${s.待入帳?`最後一幕租掉的房子，下個月還會入帳 ${+s.待入帳.toFixed(2)} 個月。`:''}</p><p>${s.用完?'買賣的獎金，成交後還要等 2 到 4 個月。入行前先算好，生活費要撐到哪一天。':s.退場?'廣告費要先設上限，跟生活費分開放。':payday(s)}</p></div>
+ ${s.守規<0?'<div class="note"><h3>你走過捷徑</h3><p>違規的代價，店裡和客戶都要一起承擔。真的入行前，先把經紀業的規定看過一遍。</p></div>':''}
+ ${s.失信?'<div class="note"><h3>信任曾經歸零</h3><p>屋主收回委託，通常是很久沒有消息，或發現你沒說實話。固定回報，信任才留得住。</p></div>':''}
+ <h2>為自己量身打造的進修課程</h2><p>做業務很快就會看見自己不足的地方。照你這一輪的表現，最值得先補的是：</p><div class="list">${courses(s).map(k=>`<div class="note"><h3>${DATA.進修[k].課名}</h3><p>${DATA.進修[k].做法}</p></div>`).join('')}</div>
+ <h2>${s.退場?'你走過的日子':'你的 90 天'}</h2><ol>${s.log.map(l=>`<li>${l.n}<small>你選了「${l.c}」。${l.t}</small></li>`).join('')}</ol>
+ <div class="two"><button id="copy" style="text-align:center">複製我的結果</button><button id="again" class="go">換個方式再玩</button></div>
+ <p class="soft">這是情境體驗，不是心理測驗。成交機率是遊戲設定，不是統計；薪獎制度和領獎金時間各公司不同，請以面談時的說明為準。</p>`;
+ on('copy',copyTo($('copy')));
+ on('again',()=>{G=blank();show(1)})}};
+function show(top,focus){const s=G.s;clearTimeout(introT);if(top){G.hit=s&&s.見底累計>G.seen?1:0;G.seen=s?s.見底累計:0;G.hitT=s&&s.失信>(G.seenT||0)?1:0;G.seenT=s?s.失信:0}scene();drawHud();views[G.view]();
+ if(G.hit&&!['report','sick'].includes(G.view))app.querySelector('h2').insertAdjacentHTML('afterend',`<p class="note bad"><b>體力見底了。</b>你開始忘東忘西，講話也沒力氣。信任 ↓、熱忱 ↓${s.見底>=DATA.見底.生病次數?'。喉嚨也開始痛了':'。再累垮一次，身體會撐不住'}。</p>`);
+ if(G.hitT&&!['report','sick'].includes(G.view)){const b=['買賣','出租'].filter(k=>s['收回'+k]).map(k=>`${k} ${s['收回'+k]} 件`).join('、');app.querySelector('h2').insertAdjacentHTML('afterend',`<p class="note bad"><b>信任歸零了。</b>${b?`屋主收回委託：${b}。`:'還好手上沒有物件可以收回。'}店長也找你談話${s.幕<DATA.每幕.幕數?`，下一幕少做 ${DATA.失信.少做} 件事`:''}。熱忱 ↓。先從回報進度開始，把信任補回來。</p>`)}
+ save();
+ if(G.view==='report'&&!G.sumSeen)return top&&scrollTo(0,0),summary();
+ if(top&&G.view==='plan'&&!kept('agent90-guide')&&!$('askGuide').open){scrollTo(0,0);$('askGuide').showModal();return}
+ if(focus){const b=$(focus);(b&&!b.disabled?b:!$('ok')||$('ok').disabled?app:$('ok')).focus({preventScroll:true})}
+ if(top){scrollTo(0,0);app.focus({preventScroll:true})}}
+function boot(d){try{const o=d&&d.view?d:JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.v===8&&views[o.view]){G=o;if(o.s)o.s={...fresh(o.s.年齡,0),開發次:1,廣告次:1,後扣:o.s.幕?0:1,...o.s}}show()}catch{G=blank();show()}}
+{const d=$('sure');$('stay').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};$('wipe').onclick=()=>{d.close();G=blank();show(1)}}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>G);
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
