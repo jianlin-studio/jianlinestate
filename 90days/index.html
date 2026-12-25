@@ -158,6 +158,8 @@ footer{background:linear-gradient(180deg,#3d3027,#2a201a);padding:18px 18px 22px
 #sum h2{font-size:22px}
 #sum .grade{position:relative;display:grid;place-items:center;width:138px;height:138px;margin:12px auto 14px;border-radius:50%;font-family:"Noto Serif TC",serif;font-weight:900;font-size:64px;line-height:1;letter-spacing:-.03em;color:#4a2a00;background:radial-gradient(circle at 34% 26%,#fff3c4,#ffd34d 38%,#eda500 78%,#c98200);box-shadow:0 0 0 7px #fff8,inset 0 0 0 7px #ffffff4d,inset 0 -8px 16px #8a500059,0 14px 30px #a8690059;overflow:hidden}
 #sum .tag{font-size:17px;padding:4px 20px;background:light-dark(#33271f,#ffd75f24);color:#ffd75f}#sum .kind{font-size:19px;margin:11px 0 3px}#sum .acts{margin-top:16px;gap:9px}
+/* 前景樹叢只給手機寬度，寬螢幕會看到切邊 */
+@media(min-width:620px){.fg{display:none}}
 /* 動態：只動位移、縮放、透明度 */
 @media(prefers-reduced-motion:no-preference){
 button{transition:transform .2s var(--ease),box-shadow .2s var(--ease),opacity .2s,border-color .2s}
