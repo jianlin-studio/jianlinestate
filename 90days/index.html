@@ -201,8 +201,25 @@ dialog[open]{animation:dl .38s var(--ease)}dialog[open]::backdrop{animation:see 
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // 排除自己：網址加 ?ga=off 這台瀏覽器就不記錄，?ga=on 恢復
+  try {
+    var gaQ = new URLSearchParams(location.search).get('ga');
+    if (gaQ === 'off') { localStorage.setItem('ga_off', '1'); alert('這個瀏覽器已排除 GA 統計'); }
+    if (gaQ === 'on') { localStorage.removeItem('ga_off'); alert('這個瀏覽器已恢復 GA 統計'); }
+    if (localStorage.getItem('ga_off')) window['ga-disable-G-0WZRX13TV5'] = true;
+  } catch (e) {}
   gtag('js', new Date());
   gtag('config', 'G-0WZRX13TV5');
+  // 聯絡點擊：LINE、電話、IG
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href'), ev = '';
+    if (h.indexOf('line.me') > -1) ev = 'contact_line';
+    else if (h.indexOf('tel:') === 0) ev = 'contact_phone';
+    else if (h.indexOf('instagram.com') > -1) ev = 'contact_ig';
+    if (ev) gtag('event', ev, { link_location: (a.closest('[id]') || {}).id || 'page' });
+  });
 </script>
 </head>
 <body>
